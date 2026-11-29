@@ -88,3 +88,56 @@
     animation: none;
   }
 }
+
+:global([data-christmas]) .header,
+:global([data-christmas]) .mobileMenu {
+  background: #10271e;
+  border-color: #9e88534d;
+  color: #fff3de;
+}
+
+:global([data-christmas]) .header :global(.text-emerald-950),
+:global([data-christmas]) .hero :global(.text-emerald-950) {
+  color: #fff3de;
+}
+
+:global([data-christmas]) .header :is(:global(.text-emerald-700), :global(.text-emerald-800)),
+:global([data-christmas]) .hero :global(.text-emerald-800) {
+  color: #ead2a2;
+}
+
+:global([data-christmas]) .logo {
+  filter: brightness(0) invert(0.95);
+}
+
+:global([data-christmas]) .hero {
+  background: linear-gradient(135deg, #10271e, #193a2b);
+  color: #fff3de;
+}
+
+:global([data-christmas]) .hero p {
+  color: #f3e5c8;
+}
+
+:global([data-christmas]) .heroPhoto::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #10271e33, #142e2524);
+}
+
+:global([data-christmas]) :is(.header, .hero) :global(.site-button-primary) {
+  background: #e8c98b;
+  border-color: #e8c98b;
+  color: #14271f;
+}
+
+:global([data-christmas]) :is(.header, .hero) :global(.site-button-primary):hover {
+  background: #f6dfae;
+}
+
+:global([data-christmas]) :is(.header, .hero) :is(a, button):focus-visible {
+  outline: 2px solid #f6dfae;
+  outline-offset: 3px;
+}
