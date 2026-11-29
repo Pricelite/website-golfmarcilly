@@ -2,6 +2,8 @@ import Image from "next/image";
 
 import { HeroPhotoCarousel } from "@/components/hero-photo-carousel";
 import { CTAButton } from "@/components/ui/cta-button";
+import christmasStyles from "@/components/layout/christmas-decorations.module.css";
+import { cn } from "@/lib/utils";
 import { associationLinks } from "@/data/association";
 
 type HeroProps = {
@@ -14,7 +16,7 @@ type HeroProps = {
 
 export function Hero({ eyebrow, title, subtitle, playCta, appCta }: HeroProps) {
   return (
-    <section aria-label="Bienvenue au Golf de Marcilly" className="overflow-hidden bg-[#f7f4e9] text-emerald-950">
+    <section aria-label="Bienvenue au Golf de Marcilly" className={cn(christmasStyles.hero, "overflow-hidden bg-[#f7f4e9] text-emerald-950")}>
       <div className="mx-auto grid max-w-[1600px] lg:grid-cols-2">
         <div className="flex min-w-0 flex-col justify-center px-5 py-6 sm:px-10 sm:py-10 lg:col-start-1 lg:row-start-1 lg:justify-end lg:px-12 lg:pb-0 lg:pt-20 xl:px-20">
           <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">
@@ -29,7 +31,7 @@ export function Hero({ eyebrow, title, subtitle, playCta, appCta }: HeroProps) {
             <CTAButton href={associationLinks.starts} variant="secondary">Départs compétitions</CTAButton>
           </div>
         </div>
-        <div className="relative h-[220px] sm:h-[340px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto lg:min-h-[520px]">
+        <div className={cn(christmasStyles.heroPhoto, "relative h-[220px] sm:h-[340px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto lg:min-h-[520px]")}>
           <HeroPhotoCarousel />
         </div>
         {appCta ? <div aria-label="Application du golf" className="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-5 sm:px-10 lg:col-start-1 lg:row-start-2 lg:px-12 lg:pb-16 lg:pt-6 xl:px-20">
