@@ -1,42 +1,79 @@
 .garland {
   pointer-events: none;
   position: absolute;
-  inset: auto 0 -5px;
-  height: 7px;
+  inset: auto 0 -22px;
+  height: 31px;
+  background: url("/images/guirlande-noel.webp") repeat-x center / 220px 31px;
+  filter: drop-shadow(0 3px 3px #06281d59);
+}
+
+.garland::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(ellipse 2px 3px at 8px 4px, #b53b45 98%, transparent) repeat-x 0 0 / 48px 7px,
-    radial-gradient(ellipse 2px 3px at 24px 4px, #c89131 98%, transparent) repeat-x 0 0 / 48px 7px,
-    radial-gradient(ellipse 2px 3px at 40px 4px, #37785c 98%, transparent) repeat-x 0 0 / 48px 7px,
-    linear-gradient(#245944, #245944) no-repeat 0 0 / 100% 1px;
+    radial-gradient(circle at 21px 16px, #fff4cd 0 1px, #ffcf70b3 2px, transparent 6px) repeat-x 0 0 / 80px 100%,
+    radial-gradient(circle at 56px 21px, #fff8e5 0 1px, #ffd88c8c 2px, transparent 6px) repeat-x 0 0 / 80px 100%;
+  animation: garland-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes garland-glow {
+  from { opacity: 0.42; }
+  to { opacity: 0.95; }
 }
 
 .snow {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 39;
   overflow: hidden;
 }
 
 .snow span {
   position: absolute;
-  top: -8px;
+  top: -18px;
   left: var(--snow-left);
   width: var(--snow-size);
   height: var(--snow-size);
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 2px #355c6566;
-  opacity: 0.68;
+  box-shadow: 0 0 3px #24475485;
+  opacity: 0.76;
   animation: snowfall var(--snow-duration) linear var(--snow-delay) infinite;
 }
 
+.snow span:nth-child(4n + 1) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.snow span:nth-child(4n + 1)::before {
+  content: "❄";
+  display: block;
+  color: #fff;
+  font: calc(var(--snow-size) + 5px) / 1 sans-serif;
+  text-shadow: 0 0 3px #365765;
+}
+
 @keyframes snowfall {
-  50% { transform: translate(14px, 50dvh); }
-  100% { transform: translate(-7px, calc(100dvh + 8px)); }
+  0% { transform: translate3d(0, 0, 0) rotate(0); }
+  32% { transform: translate3d(var(--snow-drift), 33dvh, 0) rotate(85deg); }
+  68% { transform: translate3d(0, 68dvh, 0) rotate(175deg); }
+  100% { transform: translate3d(var(--snow-drift), calc(100dvh + 20px), 0) rotate(260deg); }
 }
 
 @media (max-width: 640px) {
+  .garland {
+    inset-block-end: -17px;
+    height: 24px;
+    background-size: 170px 24px;
+  }
+
+  .garland::after {
+    background-position: 0 -3px;
+  }
+
   .snow span:nth-child(even) {
     display: none;
   }
@@ -45,5 +82,9 @@
 @media (prefers-reduced-motion: reduce) {
   .snow {
     display: none;
+  }
+
+  .garland::after {
+    animation: none;
   }
 }
