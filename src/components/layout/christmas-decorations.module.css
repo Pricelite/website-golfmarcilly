@@ -24,9 +24,9 @@
 
 .snow {
   pointer-events: none;
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 39;
+  container-type: size;
   overflow: hidden;
 }
 
@@ -58,9 +58,9 @@
 
 @keyframes snowfall {
   0% { transform: translate3d(0, 0, 0) rotate(0); }
-  32% { transform: translate3d(var(--snow-drift), 33dvh, 0) rotate(85deg); }
-  68% { transform: translate3d(0, 68dvh, 0) rotate(175deg); }
-  100% { transform: translate3d(var(--snow-drift), calc(100dvh + 20px), 0) rotate(260deg); }
+  32% { transform: translate3d(var(--snow-drift), 33cqh, 0) rotate(85deg); }
+  68% { transform: translate3d(0, 68cqh, 0) rotate(175deg); }
+  100% { transform: translate3d(var(--snow-drift), calc(100cqh + 20px), 0) rotate(260deg); }
 }
 
 @media (max-width: 640px) {
