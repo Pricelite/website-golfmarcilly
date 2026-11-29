@@ -2,6 +2,7 @@ import { publicPageSeo } from "@/data/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { cookies } from "next/headers";
+import { ChristmasSnow } from "@/components/layout/christmas-decorations";
 import { Hero } from "@/components/sections/hero";
 import { PromoOffersModal } from "@/components/promo-offers-modal";
 import { SponsorMarquee } from "@/components/sections/sponsor-marquee";
@@ -48,15 +49,18 @@ export default async function HomePage() {
     <>
       <JsonLd data={buildWebsiteSchema()} />
 
-      {showOffers ? <PromoOffersModal initialNow={offersNow} label={activeOffers.length > 0 ? undefined : "Black Friday 2026"} offers={activeOffers} /> : null}
+      <div className="relative isolate">
+        {showOffers ? <PromoOffersModal initialNow={offersNow} label={activeOffers.length > 0 ? undefined : "Black Friday 2026"} offers={activeOffers} /> : null}
 
-      <Hero
-        eyebrow="Bienvenue au Golf de Marcilly"
-        playCta={{ label: "Jouer", href: "/golf" }}
-        appCta={{ label: "Télécharger FlashGolf", href: siteConfig.flashGolfUrl }}
-        subtitle="Jouez, découvrez le golf ou déjeunez à La Bergerie. À Marcilly-en-Villette, le domaine accueille golfeurs, débutants et visiteurs."
-        title={"Golf de Marcilly\u00a0: 45\u00a0trous près\u00a0d’Orléans"}
-      />
+        <Hero
+          eyebrow="Bienvenue au Golf de Marcilly"
+          playCta={{ label: "Jouer", href: "/golf" }}
+          appCta={{ label: "Télécharger FlashGolf", href: siteConfig.flashGolfUrl }}
+          subtitle="Jouez, découvrez le golf ou déjeunez à La Bergerie. À Marcilly-en-Villette, le domaine accueille golfeurs, débutants et visiteurs."
+          title={"Golf de Marcilly\u00a0: 45\u00a0trous près\u00a0d’Orléans"}
+        />
+        <ChristmasSnow />
+      </div>
 
       <SiteConditions conditions={conditions} editable={canEditConditions} ads={ads} unavailable={conditionsUnavailable} preview={process.env.PREVIEW_MODE === "true"} />
 
