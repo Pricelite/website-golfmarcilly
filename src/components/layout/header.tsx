@@ -23,12 +23,12 @@ export function Header({ christmasSeason = false }: { christmasSeason?: boolean 
     <header onKeyDown={event => {
       if (event.key !== "Escape") return;
       if (open) { setOpen(false); menuButton.current?.focus(); }
-    }} className="sticky top-0 z-50 flex max-h-dvh flex-col border-b border-emerald-950/10 bg-[#f7f4e9]/95 backdrop-blur-lg">
+    }} className={cn(christmasStyles.header, "sticky top-0 z-50 flex max-h-dvh flex-col border-b border-emerald-950/10 bg-[#f7f4e9]/95 backdrop-blur-lg")}>
       <div className="mx-auto flex w-full max-w-[96rem] shrink-0 flex-wrap items-center justify-between gap-2 px-4 py-3 sm:flex-nowrap sm:gap-4 sm:px-6 sm:py-4 lg:px-8">
         <div className="shrink-0">
           <div className="flex items-center gap-2 sm:gap-3">
             <Link className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700" href="/" aria-label="Golf de Marcilly — Accueil">
-            <Image src="/images/LogoNoir.png" alt="" width={653} height={728} sizes="56px" className="h-14 w-auto shrink-0 object-contain" />
+            <Image src="/images/LogoNoir.png" alt="" width={653} height={728} sizes="56px" className={cn(christmasStyles.logo, "h-14 w-auto shrink-0 object-contain")} />
             <span className="font-serif text-lg text-emerald-950 min-[400px]:hidden">Marcilly</span>
             <span className="hidden min-[400px]:block">
             <span className="block font-serif text-xl text-emerald-950 sm:text-2xl">
@@ -104,6 +104,7 @@ export function Header({ christmasSeason = false }: { christmasSeason?: boolean 
         id="mobile-navigation"
         className={cn(
           "min-h-0 overflow-y-auto overscroll-contain border-t border-emerald-950/10 bg-[#f7f4e9] min-[1440px]:hidden",
+          christmasStyles.mobileMenu,
           open ? "block" : "hidden",
         )}
       >
