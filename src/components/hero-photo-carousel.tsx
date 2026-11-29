@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { ChristmasSnow, useChristmasSeason } from "@/components/layout/christmas-decorations";
 import { heroPhotos } from "@/data/hero-photos";
 
 const SLIDE_DURATION = 8000;
@@ -13,6 +14,7 @@ function subscribeMotion(callback: () => void) {
 }
 
 export function HeroPhotoCarousel() {
+  const christmasSeason = useChristmasSeason();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState<boolean | null>(null);
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set());
@@ -37,6 +39,7 @@ export function HeroPhotoCarousel() {
           {index === active || index === requested || loaded.has(index) || (!isPaused && loaded.has(active) && index === next) ? <Image src={photo.src} alt={photo.alt} fill preload={index === 0} loading={index === 0 ? undefined : "eager"} sizes="(max-width: 1023px) 100vw, (max-width: 1600px) 50vw, 800px" className="object-cover object-center" onLoad={() => { setLoaded(current => new Set(current).add(index)); if (requested === index) { setActive(index); setRequested(null); } }} onError={() => { if (requested === index) setRequested(null); }} /> : null}
         </div>
       ))}
+      {christmasSeason ? <ChristmasSnow /> : null}
       <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center px-0.5 text-white">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 inset-y-1.5 rounded-full bg-emerald-950/80 shadow-sm" />
         <button type="button" aria-label={isPaused ? "Lancer le diaporama" : "Mettre le diaporama en pause"} className="group relative flex h-11 w-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" onClick={() => setPaused(!isPaused)}>
