@@ -2,21 +2,33 @@ import { useSyncExternalStore, type CSSProperties } from "react";
 
 import styles from "./christmas-decorations.module.css";
 
-const parisMonth = new Intl.DateTimeFormat("en-US", {
-  month: "numeric",
-  timeZone: "Europe/Paris",
-});
+// Midnight in Paris on January 1, 2027.
+const christmasEndsAt = Date.parse("2027-01-01T00:00:00+01:00");
 
-function isDecemberInParis() {
-  return parisMonth.format(new Date()) === "12";
+function isChristmasSeason() {
+  return Date.now() < christmasEndsAt;
 }
 
 function subscribeToDate(listener: () => void) {
-  const timer = window.setInterval(listener, 15_000);
-  document.addEventListener("visibilitychange", listener);
+  let timer: number;
+  function scheduleCheck() {
+    const remaining = christmasEndsAt - Date.now();
+    if (remaining > 0) {
+      timer = window.setTimeout(checkDate, Math.min(remaining, 15_000));
+    }
+  }
+
+  function checkDate() {
+    window.clearTimeout(timer);
+    listener();
+    scheduleCheck();
+  }
+
+  scheduleCheck();
+  document.addEventListener("visibilitychange", checkDate);
   return () => {
-    window.clearInterval(timer);
-    document.removeEventListener("visibilitychange", listener);
+    window.clearTimeout(timer);
+    document.removeEventListener("visibilitychange", checkDate);
   };
 }
 
@@ -25,7 +37,7 @@ function getServerSnapshot() {
 }
 
 export function useChristmasSeason() {
-  return useSyncExternalStore(subscribeToDate, isDecemberInParis, getServerSnapshot);
+  return useSyncExternalStore(subscribeToDate, isChristmasSeason, getServerSnapshot);
 }
 
 const flakes = Array.from({ length: 24 }, (_, index) => ({
