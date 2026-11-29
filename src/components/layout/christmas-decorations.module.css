@@ -7,19 +7,32 @@
   filter: drop-shadow(0 3px 3px #06281d59);
 }
 
+.garland::before,
 .garland::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 21px 16px, #fff4cd 0 1px, #ffcf70b3 2px, transparent 6px) repeat-x 0 0 / 80px 100%,
-    radial-gradient(circle at 56px 21px, #fff8e5 0 1px, #ffd88c8c 2px, transparent 6px) repeat-x 0 0 / 80px 100%;
-  animation: garland-glow 4s ease-in-out infinite alternate;
+  background-repeat: repeat-x;
+  background-size: 92px 100%;
+  animation: garland-glow 2.4s ease-in-out infinite;
+}
+
+.garland::before {
+  background-image:
+    radial-gradient(circle at 13px 46%, #fff8dd 0 2px, #ffd16b 2.7px, #ffba4f80 5px, transparent 10px),
+    radial-gradient(circle at 64px 56%, #fff5cf 0 2px, #ffc762 2.7px, #ffb44680 5px, transparent 10px);
+}
+
+.garland::after {
+  background-image:
+    radial-gradient(circle at 39px 60%, #fff8eb 0 2px, #ffe0a0 2.7px, #ffc96980 5px, transparent 10px),
+    radial-gradient(circle at 86px 40%, #fff5d4 0 2px, #ffce71 2.7px, #ffbb5680 5px, transparent 10px);
+  animation-delay: -1.2s;
 }
 
 @keyframes garland-glow {
-  from { opacity: 0.42; }
-  to { opacity: 0.95; }
+  0%, 100% { opacity: 1; }
+  40%, 60% { opacity: 0.14; }
 }
 
 .snow {
@@ -155,10 +168,6 @@
     background-size: 170px 24px;
   }
 
-  .garland::after {
-    background-position: 0 -3px;
-  }
-
   .snowbank {
     height: 10px;
   }
@@ -173,8 +182,10 @@
     display: none;
   }
 
+  .garland::before,
   .garland::after {
     animation: none;
+    opacity: 0.75;
   }
 }
 
