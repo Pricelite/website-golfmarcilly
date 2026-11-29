@@ -10,9 +10,11 @@ import { HeaderMarcillyClock } from "@/components/layout/header-marcilly-clock";
 import { navigationItems, siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
+import christmasStyles from "./christmas-decorations.module.css";
+
 const desktopNavigation = navigationItems.filter(item => item.href !== "/contact" && item.href !== "/je-debute-le-golf");
 
-export function Header() {
+export function Header({ christmasSeason = false }: { christmasSeason?: boolean }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -131,6 +133,7 @@ export function Header() {
           </ul>
         </nav>
       </div>
+      {christmasSeason ? <div aria-hidden="true" className={christmasStyles.garland} /> : null}
     </header>
   );
 }
