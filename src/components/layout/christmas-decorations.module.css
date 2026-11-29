@@ -19,14 +19,14 @@
 
 .garland::before {
   background-image:
-    radial-gradient(circle at 13px 46%, #fff8dd 0 2px, #ffd16b 2.7px, #ffba4f80 5px, transparent 10px),
-    radial-gradient(circle at 64px 56%, #fff5cf 0 2px, #ffc762 2.7px, #ffb44680 5px, transparent 10px);
+    radial-gradient(circle at 13px 46%, #ffe5e3 0 1.3px, #ff5757 2.7px, #ff292b99 5px, transparent 10px),
+    radial-gradient(circle at 64px 56%, #ffe5e3 0 1.3px, #ff5757 2.7px, #ff292b99 5px, transparent 10px);
 }
 
 .garland::after {
   background-image:
-    radial-gradient(circle at 39px 60%, #fff8eb 0 2px, #ffe0a0 2.7px, #ffc96980 5px, transparent 10px),
-    radial-gradient(circle at 86px 40%, #fff5d4 0 2px, #ffce71 2.7px, #ffbb5680 5px, transparent 10px);
+    radial-gradient(circle at 39px 60%, #e2f1ff 0 1.3px, #64adff 2.7px, #2e8aff99 5px, transparent 10px),
+    radial-gradient(circle at 86px 40%, #e2f1ff 0 1.3px, #64adff 2.7px, #2e8aff99 5px, transparent 10px);
   animation-delay: -1.2s;
 }
 
