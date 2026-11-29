@@ -1,3 +1,5 @@
+"use client";
+
 import { useSyncExternalStore, type CSSProperties } from "react";
 
 import styles from "./christmas-decorations.module.css";
@@ -40,21 +42,26 @@ export function useChristmasSeason() {
   return useSyncExternalStore(subscribeToDate, isChristmasSeason, getServerSnapshot);
 }
 
-const flakes = Array.from({ length: 36 }, (_, index) => ({
+const flakes = Array.from({ length: 54 }, (_, index) => ({
   id: index,
   style: {
     "--snow-left": `${(index * 37) % 97 + 1}%`,
     "--snow-size": `${3 + index % 6}px`,
-    "--snow-duration": `${10 + (index * 5) % 15}s`,
+    "--snow-duration": `${10 + (index * 7) % 15}s`,
     "--snow-drift": `${index % 2 ? 34 + index % 25 : -34 - index % 25}px`,
     "--snow-delay": `-${(index * 7) % 23}s`,
   } as CSSProperties,
 }));
 
 export function ChristmasSnow() {
+  const christmasSeason = useChristmasSeason();
+  if (!christmasSeason) return null;
+
   return (
     <div aria-hidden="true" className={styles.snow}>
       {flakes.map(({ id, style }) => <span key={id} style={style} />)}
+      <div className={styles.snowbank} />
+      <div className={styles.sleigh} />
     </div>
   );
 }
