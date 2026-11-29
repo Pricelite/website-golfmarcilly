@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { ChristmasSnow, useChristmasSeason } from "./christmas-decorations";
 import { Header } from "./header";
 import { MobileActions } from "./mobile-actions";
 
@@ -9,8 +10,10 @@ import { MobileActions } from "./mobile-actions";
 export function SiteFrame({ children, footer, preview }: { children: ReactNode; footer: ReactNode; preview: ReactNode }) {
   const pathname = usePathname();
   const admin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const christmasSeason = useChristmasSeason();
   return <div className={admin ? undefined : "pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0"}>
-    {!admin ? <Header /> : null}
+    {!admin ? <Header christmasSeason={christmasSeason} /> : null}
+    {!admin && christmasSeason ? <ChristmasSnow /> : null}
     {preview}
     <main id="main-content">{children}</main>
     {!admin ? <>{footer}<MobileActions /></> : null}
