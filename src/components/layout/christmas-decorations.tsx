@@ -40,13 +40,14 @@ export function useChristmasSeason() {
   return useSyncExternalStore(subscribeToDate, isChristmasSeason, getServerSnapshot);
 }
 
-const flakes = Array.from({ length: 24 }, (_, index) => ({
+const flakes = Array.from({ length: 36 }, (_, index) => ({
   id: index,
   style: {
     "--snow-left": `${(index * 37) % 97 + 1}%`,
-    "--snow-size": `${3 + index % 4}px`,
-    "--snow-duration": `${13 + index % 9}s`,
-    "--snow-delay": `-${(index * 7) % 13}s`,
+    "--snow-size": `${3 + index % 6}px`,
+    "--snow-duration": `${10 + (index * 5) % 15}s`,
+    "--snow-drift": `${index % 2 ? 34 + index % 25 : -34 - index % 25}px`,
+    "--snow-delay": `-${(index * 7) % 23}s`,
   } as CSSProperties,
 }));
 
