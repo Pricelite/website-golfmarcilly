@@ -30,7 +30,6 @@ export function Hero({ eyebrow, title, subtitle, playCta, appCta }: HeroProps) {
             <CTAButton href="/restaurant" variant="secondary">Déjeuner</CTAButton>
             <CTAButton href={associationLinks.starts} variant="secondary">Départs compétitions</CTAButton>
           </div>
-          <div aria-hidden="true" className={cn(christmasStyles.garland, christmasStyles.buttonGarland)} />
         </div>
         <div className={cn(christmasStyles.heroPhoto, "relative h-[220px] sm:h-[340px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto lg:min-h-[520px]")}>
           <HeroPhotoCarousel />
