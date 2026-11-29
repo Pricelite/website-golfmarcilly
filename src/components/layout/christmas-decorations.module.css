@@ -73,7 +73,7 @@
     radial-gradient(ellipse 40px 13px at 40px 100%, #eaf3ff 95%, transparent) repeat-x 34px 0 / 109px 100%,
     linear-gradient(transparent 65%, #f7fbff 65%);
   transform-origin: bottom;
-  animation: snow-builds 70s linear both;
+  animation: snow-builds 20s linear both;
 }
 
 @keyframes snow-builds {
@@ -85,19 +85,67 @@
 .sleigh {
   --sleigh-width: clamp(116px, 15cqw, 224px);
   position: absolute;
-  top: 20%;
+  bottom: 1px;
   left: calc(-1 * var(--sleigh-width));
   width: var(--sleigh-width);
   aspect-ratio: 560 / 214;
-  background: url("/images/pere-noel-traineau.webp") center / contain no-repeat;
-  filter: drop-shadow(0 2px 5px #18292072);
+  filter: drop-shadow(0 2px 3px #18292072);
   animation: sleigh-crossing 38s linear infinite;
 }
 
+.sleighBody,
+.reindeerLegs,
+.leadReindeerLegs {
+  position: absolute;
+  inset: 0;
+  background: url("/images/pere-noel-traineau.webp") center / contain no-repeat;
+}
+
+/* The lower parts overlap the body at the shoulders to hide the joins. */
+.sleighBody {
+  clip-path: polygon(0 0, 100% 0, 100% 71%, 49% 71%, 49% 100%, 0 100%);
+}
+
+.reindeerLegs {
+  clip-path: polygon(49% 65%, 77% 65%, 74% 94%, 49% 94%);
+  transform-origin: 66% 69%;
+  animation: reindeer-stride 460ms ease-in-out infinite;
+}
+
+.leadReindeerLegs {
+  clip-path: polygon(77% 65%, 100% 65%, 100% 94%, 74% 94%);
+  transform-origin: 88% 69%;
+  animation: reindeer-stride 460ms ease-in-out -230ms infinite;
+}
+
+.sleigh::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  width: 45%;
+  height: 18%;
+  background:
+    radial-gradient(circle at 17% 35%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 35% 73%, #f0f8ff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 58% 60%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 85%, #f0f8ff 0 1.5px, transparent 2.5px);
+  animation: hoof-snow 230ms ease-out infinite;
+}
+
+@keyframes reindeer-stride {
+  0%, 100% { transform: rotate(-9deg) translateY(-1px); }
+  46% { transform: rotate(10deg) translateY(1px); }
+}
+
+@keyframes hoof-snow {
+  from { transform: translate(4px, 2px); opacity: 0.95; }
+  to { transform: translate(-11px, -8px); opacity: 0; }
+}
+
 @keyframes sleigh-crossing {
-  0%, 14% { transform: translate3d(0, 10px, 0); }
-  23% { transform: translate3d(calc((100cqw + var(--sleigh-width)) * 0.4), -12px, 0); }
-  37%, 100% { transform: translate3d(calc(100cqw + var(--sleigh-width)), 4px, 0); }
+  0%, 14% { transform: translateX(0); }
+  37%, 100% { transform: translateX(calc(100cqw + var(--sleigh-width))); }
 }
 
 @media (max-width: 640px) {
