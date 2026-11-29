@@ -11,7 +11,7 @@ export function SiteFrame({ children, footer, preview }: { children: ReactNode; 
   const pathname = usePathname();
   const admin = pathname === "/admin" || pathname.startsWith("/admin/");
   const christmasSeason = useChristmasSeason();
-  return <div className={admin ? undefined : "pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0"}>
+  return <div data-christmas={!admin && christmasSeason ? "" : undefined} className={admin ? undefined : "pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0"}>
     {!admin ? <Header christmasSeason={christmasSeason} /> : null}
     {!admin && christmasSeason ? <ChristmasSnow /> : null}
     {preview}
