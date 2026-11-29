@@ -41,20 +41,6 @@
   40%, 60% { opacity: 0.14; }
 }
 
-.buttonGarland {
-  display: none;
-}
-
-:global([data-christmas]) .buttonGarland {
-  display: block;
-  position: relative;
-  inset: auto;
-  width: min(100%, 31rem);
-  height: 21px;
-  margin-top: 10px;
-  background-size: 150px 21px;
-}
-
 .snow {
   --sleigh-width: clamp(116px, 15cqw, 224px);
   --tree-x: min(83cqw, calc(50cqw + 640px));
