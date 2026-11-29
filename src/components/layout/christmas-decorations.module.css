@@ -1,0 +1,49 @@
+.garland {
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 7px;
+  background:
+    radial-gradient(ellipse 2px 3px at 8px 4px, #b53b45 98%, transparent) repeat-x 0 0 / 48px 7px,
+    radial-gradient(ellipse 2px 3px at 24px 4px, #c89131 98%, transparent) repeat-x 0 0 / 48px 7px,
+    radial-gradient(ellipse 2px 3px at 40px 4px, #37785c 98%, transparent) repeat-x 0 0 / 48px 7px,
+    linear-gradient(#245944, #245944) no-repeat 0 0 / 100% 1px;
+}
+
+.snow {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.snow span {
+  position: absolute;
+  top: -8px;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 2px #355c6566;
+  opacity: 0.68;
+  animation: snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+@keyframes snowfall {
+  50% { transform: translate(14px, 50dvh); }
+  100% { transform: translate(-7px, calc(100dvh + 8px)); }
+}
+
+@media (max-width: 640px) {
+  .snow span:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}

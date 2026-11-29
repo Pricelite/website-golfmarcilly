@@ -1,0 +1,59 @@
+import { useSyncExternalStore, type CSSProperties } from "react";
+
+import styles from "./christmas-decorations.module.css";
+
+// Midnight in Paris on January 1, 2027.
+const christmasEndsAt = Date.parse("2027-01-01T00:00:00+01:00");
+
+function isChristmasSeason() {
+  return Date.now() < christmasEndsAt;
+}
+
+function subscribeToDate(listener: () => void) {
+  let timer: number;
+  function scheduleCheck() {
+    const remaining = christmasEndsAt - Date.now();
+    if (remaining > 0) {
+      timer = window.setTimeout(checkDate, Math.min(remaining, 15_000));
+    }
+  }
+
+  function checkDate() {
+    window.clearTimeout(timer);
+    listener();
+    scheduleCheck();
+  }
+
+  scheduleCheck();
+  document.addEventListener("visibilitychange", checkDate);
+  return () => {
+    window.clearTimeout(timer);
+    document.removeEventListener("visibilitychange", checkDate);
+  };
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
+export function useChristmasSeason() {
+  return useSyncExternalStore(subscribeToDate, isChristmasSeason, getServerSnapshot);
+}
+
+const flakes = Array.from({ length: 24 }, (_, index) => ({
+  id: index,
+  style: {
+    "--snow-left": `${(index * 37) % 97 + 1}%`,
+    "--snow-size": `${3 + index % 4}px`,
+    "--snow-duration": `${13 + index % 9}s`,
+    "--snow-delay": `-${(index * 7) % 13}s`,
+  } as CSSProperties,
+}));
+
+export function ChristmasSnow() {
+  return (
+    <div aria-hidden="true" className={styles.snow}>
+      {flakes.map(({ id, style }) => <span key={id} style={style} />)}
+    </div>
+  );
+}
