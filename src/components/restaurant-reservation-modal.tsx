@@ -2,7 +2,7 @@
 
 import { formPanelClass, formFieldClass, formLabelClass, formSubmitClass } from "@/components/forms/form-styles";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { capturePostHog } from "@/lib/analytics/posthog-client";
 import { createPortal } from "react-dom";
 import { FormPrivacyNotice } from "@/components/forms/form-privacy-notice";
@@ -44,6 +44,8 @@ const INITIAL_FORM: ReservationForm = {
   partySize: "2",
   message: "",
 };
+
+const subscribeToClient = () => () => {};
 
 function capitalize(value: string): string {
   if (!value) {
@@ -100,7 +102,7 @@ export default function RestaurantReservationModal({
   const [successMessage, setSuccessMessage] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lastSubmittedFingerprint, setLastSubmittedFingerprint] = useState<string>("");
-  const [isClient, setIsClient] = useState(false);
+  const isClient = useSyncExternalStore(subscribeToClient, () => true, () => false);
   const [currentTime, setCurrentTime] = useState(() => new Date());
 
   const submittingRef = useRef(false);
@@ -112,30 +114,15 @@ export default function RestaurantReservationModal({
   const descriptionId = useId();
 
   const dayOptions = useMemo(() => isOpen ? getNextDays(currentTime) : [], [currentTime, isOpen]);
-  const slots = useMemo(() => selectedDay ? getAvailableRestaurantTimeSlots(selectedDay, currentTime) : [], [currentTime, selectedDay]);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
+  const activeDay = dayOptions.some((day) => day.iso === selectedDay) ? selectedDay : (dayOptions[0]?.iso ?? null);
+  const slots = useMemo(() => activeDay ? getAvailableRestaurantTimeSlots(activeDay, currentTime) : [], [currentTime, activeDay]);
+  const activeTime = selectedDay === activeDay && selectedTime && slots.includes(selectedTime) ? selectedTime : null;
 
   useEffect(() => {
     if (!isOpen) return;
-    const update = () => setCurrentTime(new Date());
-    update();
-    const timer = window.setInterval(update, 30_000);
+    const timer = window.setInterval(() => setCurrentTime(new Date()), 30_000);
     return () => window.clearInterval(timer);
   }, [isOpen]);
-
-  useEffect(() => {
-    if (dayOptions.length > 0 && !dayOptions.some((day) => day.iso === selectedDay)) {
-      setSelectedDay(dayOptions[0].iso);
-      setSelectedTime(null);
-    }
-  }, [dayOptions, selectedDay]);
-
-  useEffect(() => {
-    if (selectedTime && !slots.includes(selectedTime)) setSelectedTime(null);
-  }, [selectedTime, slots]);
 
   const closeModal = useCallback(() => {
     setIsOpen(false);
@@ -226,7 +213,7 @@ export default function RestaurantReservationModal({
     setApiError("");
     setSuccessMessage("");
 
-    if (!selectedDay || !selectedTime) {
+    if (!activeDay || !activeTime) {
       setFormError("Sélectionnez un jour et un horaire.");
       return;
     }
@@ -253,8 +240,8 @@ export default function RestaurantReservationModal({
     }
 
     const payload = {
-      day: selectedDay,
-      time: selectedTime,
+      day: activeDay,
+      time: activeTime,
       name,
       email,
       phone,
@@ -364,7 +351,7 @@ export default function RestaurantReservationModal({
                     <p className={formLabelClass}>Dates souhaitées (7 jours)</p>
                     <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {dayOptions.map((day) => {
-                        const isSelected = day.iso === selectedDay;
+                        const isSelected = day.iso === activeDay;
                         return (
                           <button
                             key={day.iso}
@@ -392,7 +379,7 @@ export default function RestaurantReservationModal({
                     <p className="mt-5 text-sm font-semibold text-emerald-900">Horaires souhaités</p>
                     <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
                       {slots.map((slot) => {
-                        const isSelected = slot === selectedTime;
+                        const isSelected = slot === activeTime;
                         return (
                           <button
                             key={slot}

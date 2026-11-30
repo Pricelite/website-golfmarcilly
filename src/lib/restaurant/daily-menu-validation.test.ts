@@ -39,6 +39,12 @@ test("daily menu standardizes common spelling, punctuation and prices before sor
   assert.equal(normalizeDailyMenuName("assiette 3 Saumons,servie chaude."), "Assiette 3 saumons, servie chaude");
   assert.equal(normalizeDailyMenuName("tarte d'  automne :creme Brulée"), "Tarte d’automne : crème brûlée");
   assert.equal(normalizeDailyMenuName("supreme de poulet riz a l espagnol"), "Suprême de poulet, riz à l’espagnole");
+  assert.equal(normalizeDailyMenuName("Oeuf cocotte au foie gras"), "Œuf cocotte au foie gras");
+  assert.equal(normalizeDailyMenuName("Suprême de poulet jaune créme de champignons"), "Suprême de poulet jaune crème de champignons");
+  assert.equal(normalizeDailyMenuName("Bavette a l'échalote"), "Bavette à l’échalote");
+  assert.equal(normalizeDailyMenuName("Andouillette de Jargeau crème de moutarde l’ancienne"), "Andouillette de Jargeau crème de moutarde à l’ancienne");
+  assert.equal(normalizeDailyMenuName("Noix de joue de bœuf confite a la forestière"), "Noix de joue de bœuf confite à la forestière");
+  assert.equal(normalizeDailyMenuName("Duo de la mer ( aile de raie et saumon sauce fruits de mer)"), "Duo de la mer (aile de raie et saumon sauce fruits de mer)");
 });
 
 test("one main can be selected for the weekday slate without changing older menus", () => {
