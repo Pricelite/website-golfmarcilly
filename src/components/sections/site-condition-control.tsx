@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { departureStates, type SiteCondition } from "@/data/site-conditions";
 
@@ -23,7 +23,6 @@ export function SiteConditionControl({ condition, label, editable }: { condition
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  useEffect(() => { setCurrent(condition); }, [condition]);
   const statusLabel = current.stateLabel || (current.status === "open" && current.reason === "Carotté" ? "Carotté" : labels[current.status]);
   const departureSeason = current.id === "departs" && current.stateLabel === departureStates[0].label ? "winter"
     : current.id === "departs" && current.stateLabel === departureStates[1].label ? "summer" : null;
