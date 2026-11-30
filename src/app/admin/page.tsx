@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { currentStaffActor, isSuperAdmin } from "@/lib/admin-access";
+import { contentBackofficeAvailable, currentStaffActor, isSuperAdmin } from "@/lib/admin-access";
 import { absoluteUrl } from "@/lib/metadata";
 import { canAccessAdminSection } from "@/lib/restaurant-admin/policy";
 
@@ -44,6 +44,7 @@ function AdminLogin({ error, next }: { error?: string; next?: string }) {
 
 export default async function AdminPage({ searchParams }: AdminPageProps) {
   const params = await searchParams;
+  const contentAvailable = contentBackofficeAvailable();
   const superAdmin = await isSuperAdmin();
   if (!superAdmin) {
     const actor = await currentStaffActor();
@@ -54,8 +55,9 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
         ["statistiques", "/admin/statistiques"], ["archives", "/admin/archives"],
         ["pages", "/admin/contenu"], ["media", "/admin/contenu/medias"],
       ] as const;
-      const destination = first.find(([section]) => canAccessAdminSection(actor, section))?.[1];
+      const destination = first.find(([section]) => (contentAvailable || (section !== "pages" && section !== "media")) && canAccessAdminSection(actor, section))?.[1];
       if (destination) redirect(destination);
+      redirect("/admin/mon-compte");
     }
   }
   if (!process.env.ADMIN_PASSWORD?.trim()) {
@@ -80,7 +82,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
           { href: "/admin/publicites", title: "Publicités", text: "Modifier les visuels, les liens et les dates de diffusion sur l’accueil." },
           { href: "/admin/statistiques", title: "Statistiques", text: "Consulter la fréquentation du site et les connexions." },
           { href: "/admin/archives", title: "Archives des initiations", text: "Retrouver les anciens dossiers en lecture seule." },
-          { href: "/admin/contenu", title: "Pages et médias", text: "Ouvrir l’espace de contenu avec votre compte personnel." },
+          ...(contentAvailable ? [{ href: "/admin/contenu", title: "Pages et médias", text: "Ouvrir l’espace de contenu avec votre compte personnel." }] : []),
         ].map(item => <Link key={item.href} href={item.href} className="group flex flex-col rounded-3xl border border-emerald-950/10 bg-white p-6 shadow-sm transition hover:border-emerald-600 focus-visible:outline-2 focus-visible:outline-emerald-700"><h2 className="font-serif text-2xl">{item.title}</h2><p className="mt-3 flex-1 text-sm leading-7 text-emerald-950/70">{item.text}</p><span className="mt-5 text-sm font-semibold text-emerald-800">Ouvrir la rubrique →</span></Link>)}
       </div>
       <section className="mt-8 rounded-2xl border border-emerald-900/10 bg-emerald-50/50 p-5" aria-labelledby="initiation-inbox">

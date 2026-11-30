@@ -2,7 +2,8 @@ import { sortDailyMenuChoices, type DailyMenu, type DailyMenuChoice } from "@/da
 
 const commonSpelling = [
   [/\bch[eè]vre\b/giu, "chèvre"],
-  [/\bcr[eè]me\b/giu, "crème"],
+  [/\bcr[eéè]me\b/giu, "crème"],
+  [/\boeuf\b/giu, "œuf"],
   [/\bbr[uû]l[eé]e\b/giu, "brûlée"],
   [/\bmaison\b/giu, "maison"],
   [/\bsaumons\b/giu, "saumons"],
@@ -11,11 +12,14 @@ const commonSpelling = [
   [/\bsupreme\b/giu, "suprême"],
   [/\bpoulet riz\b/giu, "poulet, riz"],
   [/\briz a l(?:[’']|\s+)espagnol(?:e)?\b/giu, "riz à l’espagnole"],
+  [/\ba l[’']échalote\b/giu, "à l’échalote"],
+  [/\ba la forestière\b/giu, "à la forestière"],
+  [/\bmoutarde l[’']ancienne\b/giu, "moutarde à l’ancienne"],
 ] as const;
 
 export function normalizeDailyMenuName(value: string): string {
   let name = value.normalize("NFC").replace(/'/g, "’").replace(/\s+/g, " ").trim();
-  name = name.replace(/\s+([,.!?;])/g, "$1").replace(/([,.!?;])(?=\p{L})/gu, "$1 ")
+  name = name.replace(/\s+([,.!?;])/g, "$1").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")").replace(/([,.!?;])(?=\p{L})/gu, "$1 ")
     .replace(/’\s+/g, "’").replace(/\s*:\s*/g, "\u00a0: ").replace(/[.!?]+$/g, "").trim();
   for (const [pattern, replacement] of commonSpelling) name = name.replace(pattern, replacement);
   return name ? name[0].toLocaleUpperCase("fr") + name.slice(1) : name;

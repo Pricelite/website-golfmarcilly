@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { contentBackofficeAvailable } from "@/lib/admin-access";
 import { readLimitedTextBody } from "@/lib/api/request-body";
 import { authenticateRestaurantStaff, issueRestaurantSession, restaurantSessionCookieOptions, RESTAURANT_SESSION_COOKIE } from "@/lib/restaurant-admin/store";
 import { canAccessAdminSection } from "@/lib/restaurant-admin/policy";
@@ -29,7 +30,8 @@ export async function POST(request: Request) {
       ["statistiques", "/admin/statistiques"], ["archives", "/admin/archives"],
       ["pages", "/admin/contenu"], ["media", "/admin/contenu/medias"],
     ] as const;
-    const destination = destinations.find(([section]) => canAccessAdminSection(actor, section))?.[1] ?? "/admin";
+    const contentAvailable = contentBackofficeAvailable();
+    const destination = destinations.find(([section]) => (contentAvailable || (section !== "pages" && section !== "media")) && canAccessAdminSection(actor, section))?.[1] ?? "/admin";
     const response = NextResponse.redirect(new URL(destination, request.url), 303);
     response.cookies.set(RESTAURANT_SESSION_COOKIE, token, restaurantSessionCookieOptions());
     return response;

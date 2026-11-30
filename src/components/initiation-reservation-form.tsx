@@ -31,7 +31,6 @@ export default function InitiationReservationForm({ initialMeal = "WITHOUT_MEAL"
   const hasChangedStep = useRef(false);
 
   const loadSlots = useCallback(async () => {
-    setLoading(true);
     try {
       const response = await fetch("/api/initiation-options", { cache: "no-store", signal: AbortSignal.timeout(20_000) });
       const result = await response.json();
@@ -45,9 +44,9 @@ export default function InitiationReservationForm({ initialMeal = "WITHOUT_MEAL"
   }, []);
 
   useEffect(() => {
-    void loadSlots();
-    const timer = window.setInterval(() => { void loadSlots(); }, 60_000);
-    return () => window.clearInterval(timer);
+    const initialTimer = window.setTimeout(() => { void loadSlots(); }, 0);
+    const timer = window.setInterval(() => { setLoading(true); void loadSlots(); }, 60_000);
+    return () => { window.clearTimeout(initialTimer); window.clearInterval(timer); };
   }, [loadSlots]);
 
   useEffect(() => {
