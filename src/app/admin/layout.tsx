@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdminShell, type AdminNavigationGroup } from "@/components/admin/admin-shell";
-import { currentStaffActor, isSuperAdmin } from "@/lib/admin-access";
+import { contentBackofficeAvailable, currentStaffActor, isSuperAdmin } from "@/lib/admin-access";
 import { currentContentActor } from "@/lib/backoffice/content-access";
 import { openDb, parseUserGrants } from "@/lib/backoffice/db";
 import { can } from "@/lib/backoffice/model";
@@ -10,6 +10,7 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const golfSession = await isSuperAdmin();
+  const contentAvailable = contentBackofficeAvailable();
   const groups: AdminNavigationGroup[] = [];
   let analyticsIdentity: { id: string; role: string } | undefined;
   if (golfSession) groups.push({ label: "Gestion du golf", items: [
@@ -39,24 +40,26 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
   let contentSession = false;
   // Navigation only: each page and API keeps its own authorization checks.
-  try {
-      const db = openDb();
-      try {
-        const actor = await currentContentActor(db);
-        if (actor) {
-          contentSession = true;
-          analyticsIdentity = { id: actor.id, role: actor.role };
-          const items = [] as { href: string; label: string; detail: string }[];
-          if (can(parseUserGrants(actor), actor.role, "view", "pages")) items.push({ href: "/admin/contenu", label: "Pages du site", detail: "Rédiger et publier" });
-          if (can(parseUserGrants(actor), actor.role, "view", "media")) items.push({ href: "/admin/contenu/medias", label: "Médiathèque", detail: "Images et fichiers" });
-          if (actor.role === "admin") {
-            items.push({ href: "/admin/contenu/conditions", label: "Conditions avancées", detail: "États personnalisés" }, { href: "/admin/contenu/utilisateurs", label: "Utilisateurs et droits", detail: "Comptes de l’équipe" });
-            if (!golfSession && !staff) items.push({ href: "/admin/statistiques", label: "Statistiques", detail: "Fréquentation du site" }, { href: "/admin", label: "Gestion du golf", detail: "Connexion administrateur" });
+  if (contentAvailable) {
+    try {
+        const db = openDb();
+        try {
+          const actor = await currentContentActor(db);
+          if (actor) {
+            contentSession = true;
+            analyticsIdentity = { id: actor.id, role: actor.role };
+            const items = [] as { href: string; label: string; detail: string }[];
+            if (can(parseUserGrants(actor), actor.role, "view", "pages")) items.push({ href: "/admin/contenu", label: "Pages du site", detail: "Rédiger et publier" });
+            if (can(parseUserGrants(actor), actor.role, "view", "media")) items.push({ href: "/admin/contenu/medias", label: "Médiathèque", detail: "Images et fichiers" });
+            if (actor.role === "admin") {
+              items.push({ href: "/admin/contenu/conditions", label: "Conditions avancées", detail: "États personnalisés" }, { href: "/admin/contenu/utilisateurs", label: "Utilisateurs et droits", detail: "Comptes de l’équipe" });
+              if (!golfSession && !staff) items.push({ href: "/admin/statistiques", label: "Statistiques", detail: "Fréquentation du site" }, { href: "/admin", label: "Gestion du golf", detail: "Connexion administrateur" });
+            }
+            if (items.length) groups.push({ label: "Contenu du site", items });
           }
-          if (items.length) groups.push({ label: "Contenu du site", items });
-        }
-      } finally { db.close(); }
-  } catch { /* The content pages report their own storage/configuration errors. */ }
-  if (golfSession && !contentSession) groups.push({ label: "Contenu du site · accès dédié", items: [{ href: "/admin/contenu/connexion", label: "Pages et médias", detail: "Connexion personnelle" }] });
+        } finally { db.close(); }
+    } catch { /* The content pages report their own storage/configuration errors. */ }
+  }
+  if (golfSession && contentAvailable && !contentSession) groups.push({ label: "Contenu du site · accès dédié", items: [{ href: "/admin/contenu/connexion", label: "Pages et médias", detail: "Connexion personnelle" }] });
   return <AdminShell groups={groups} golfSession={golfSession} contentSession={contentSession} restaurantSession={restaurantSession} analyticsIdentity={analyticsIdentity}>{children}</AdminShell>;
 }

@@ -24,7 +24,7 @@ export function SiteConditions({ conditions, editable, ads, unavailable = false,
     return <li key={item.id} className="border-b border-emerald-950/10 py-2.5">
       <div className="flex items-center justify-between gap-3">
         <Link href={item.href} className="min-w-0 text-sm font-semibold leading-6 text-emerald-950 hover:underline focus-visible:underline">{item.label}</Link>
-        <SiteConditionControl condition={condition} label={item.label} editable={editable && !unavailable && !(item.id === "restaurant" && restaurantWeeklyClosed)} />
+        <SiteConditionControl key={`${condition.updatedAt}:${condition.status}:${condition.stateLabel}:${condition.reason}`} condition={condition} label={item.label} editable={editable && !unavailable && !(item.id === "restaurant" && restaurantWeeklyClosed)} />
       </div>
       {condition.reason && condition.status === "open" && condition.stateLabel !== "Carotté" && condition.reason !== "Carotté" ? <p className="mt-2 text-sm leading-6 text-emerald-950/85">{condition.reason}</p> : null}
     </li>;
