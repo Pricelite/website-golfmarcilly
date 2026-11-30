@@ -1,3 +1,9 @@
+export const childMenu = {
+  name: "Menu enfant",
+  price: "12 €",
+  items: ["Un sirop à l’eau", "Steak frites", "Une glace"],
+} as const;
+
 export const restaurantHighlights = [
   {
     title: "Déjeunez au golf, même sans jouer",

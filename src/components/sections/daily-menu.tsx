@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 
 import { dailyMenuExample, dailyMenuExampleDate, formatDailyMenuDate, parisDateKey, sortDailyMenuChoices, type DailyMenu } from "@/data/daily-menu";
+import { childMenu } from "@/data/restaurant";
 import { getLatestDailyMenu } from "@/lib/restaurant/daily-menu-store";
 import { WeekdaySpecialVisibility } from "@/components/sections/weekday-special-visibility";
 import { siteConfig } from "@/data/site";
@@ -49,7 +50,7 @@ export async function DailyMenuSection() {
         </div>
       </WeekdaySpecialVisibility> : null}
       {unavailable || !published ? <div role="status" className="px-5 py-4 text-sm leading-6 sm:px-6">
-        <p>{unavailable ? "La carte est momentanément indisponible." : "Aucune carte n’est publiée pour le moment."} Appelez La Bergerie pour connaître les plats proposés.</p>
+        <p>{unavailable ? "La carte du jour est momentanément indisponible." : "Aucune carte du jour n’est publiée pour le moment."} Appelez La Bergerie pour connaître les plats proposés.</p>
         <a href={`tel:${siteConfig.phoneHref}`} className="mt-3 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{siteConfig.phoneDisplay}</a>
       </div> : <>
       <p className="px-5 pt-4 text-sm leading-6 sm:px-6">Notre carte reste valable jusqu’à sa prochaine mise à jour. Les plats sont proposés selon disponibilité.</p>
@@ -64,6 +65,17 @@ export async function DailyMenuSection() {
           ))}
         </div>
       </>}
+      <article aria-labelledby="menu-enfant" className="border-t border-emerald-950/10 px-5 py-5 sm:px-6">
+        <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-emerald-950/15 bg-white p-4">
+          <div>
+            <h3 id="menu-enfant" className="font-serif text-xl">{childMenu.name}</h3>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm leading-6 text-emerald-950/85">
+              {childMenu.items.map(item => <li key={item} className="ml-4 list-disc">{item}</li>)}
+            </ul>
+          </div>
+          <p className="shrink-0 font-serif text-2xl tabular-nums">{nonbreakingEuro(childMenu.price)}</p>
+        </div>
+      </article>
     </section>
   );
 }
