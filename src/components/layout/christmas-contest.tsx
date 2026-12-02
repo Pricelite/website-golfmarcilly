@@ -10,9 +10,11 @@ import styles from "./christmas-contest.module.css";
 type Result = { outcome: "won" | "lost" | "already_played" | "closed"; prize?: string | null; confirmationPending?: boolean };
 
 const presents = [
-  { left: "71%", delay: "-2s", duration: "13s" },
-  { left: "83%", delay: "-8s", duration: "16s" },
-  { left: "93%", delay: "-5s", duration: "11s" },
+  { left: "11%", delay: "-2s", duration: "11s", color: "#bc3151", ribbon: "#ffe3a3" },
+  { left: "30%", delay: "-5s", duration: "12s", color: "#087c66", ribbon: "#ffdc8a" },
+  { left: "49%", delay: "-8s", duration: "13s", color: "#435ba8", ribbon: "#fff0c1" },
+  { left: "68%", delay: "-11s", duration: "14s", color: "#ba641f", ribbon: "#f9d887" },
+  { left: "87%", delay: "-13s", duration: "15s", color: "#70509c", ribbon: "#ffe5a7" },
 ] as const;
 
 export function ChristmasContest({ available }: { available: boolean }) {
@@ -71,10 +73,10 @@ export function ChristmasContest({ available }: { available: boolean }) {
         key={index}
         type="button"
         className={styles.present}
-        style={{ "--present-left": present.left, "--present-delay": present.delay, "--present-duration": present.duration } as CSSProperties}
+        style={{ "--present-left": present.left, "--present-delay": present.delay, "--present-duration": present.duration, "--gift-color": present.color, "--ribbon-color": present.ribbon } as CSSProperties}
         aria-label={`Ouvrir le cadeau ${index + 1} du concours de Noël`}
         onClick={openGift}
-      ><span aria-hidden="true" className={styles.presentBox}>🎁</span></button>)}
+      ><span aria-hidden="true" className={styles.presentBox}><span className={styles.presentBow} /></span></button>)}
     </div>
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="contest-title">
       <div className={styles.dialogBody}>
