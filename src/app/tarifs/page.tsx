@@ -4,7 +4,8 @@ import { CTAButton } from "@/components/ui/cta-button";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PricingTable } from "@/components/ui/pricing-table";
 import { SectionTitle } from "@/components/ui/section-title";
-import { getPricingSections, getPricingYear } from "@/data/pricing";
+import { getPricingYear } from "@/data/pricing";
+import { getPublicPricingSections } from "@/data/public-pricing";
 import { buildMetadata } from "@/lib/metadata";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 
@@ -15,14 +16,14 @@ export function generateMetadata() {
   return buildMetadata(year === 2027 ? {
     ...publicPageSeo.pricing,
     title: "Tarifs 2027 : visiteurs et abonnements",
-    description: "Consultez les tarifs 2027 du Golf de Marcilly : green fees, carnets, practice, locations et abonnements.",
+    description: "Découvrez des exemples de tarifs 2027 pour les green fees et les abonnements du Golf de Marcilly. Contactez l’accueil pour les autres formules.",
   } : publicPageSeo.pricing);
 }
 
 export default function PricingPage() {
   const now = new Date();
   const year = getPricingYear(now);
-  const pricingSections = getPricingSections(now);
+  const pricingSections = getPublicPricingSections(now);
   return (
     <>
       <JsonLd
@@ -41,6 +42,7 @@ export default function PricingPage() {
           <CTAButton href="/contact#reservation" variant="secondary">Besoin d’un conseil ?</CTAButton>
         </div>
         <p className="mt-5 max-w-3xl text-sm leading-7 text-emerald-950/75">Choisissez votre formule après avoir découvert nos <Link href="/golf" className="font-semibold underline underline-offset-4">parcours et notre practice</Link>. Pour un premier essai, les <Link href="/je-debute-le-golf#initiations" className="font-semibold underline underline-offset-4">initiations avec matériel fourni</Link> permettent de commencer sans expérience préalable.</p>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-emerald-950/75">Les green fees et abonnements ci-dessous présentent un tarif par formule. Les prix varient selon le profil, la saison ou le créneau. Pour connaître toutes les possibilités et le tarif adapté à votre situation, contactez l’accueil.</p>
         <nav aria-label="Catégories de tarifs" className="mt-8">
           <p className="mb-3 text-sm font-medium text-emerald-950/75">Accès direct aux tarifs</p>
           <div className="flex flex-wrap gap-2">

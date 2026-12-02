@@ -9,7 +9,8 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { SectionTitle } from "@/components/ui/section-title";
 import { courses } from "@/data/courses";
 import { golfPhotos } from "@/data/golf-photos";
-import { getPricingSections, getPricingYear, type PricingSection } from "@/data/pricing";
+import { getPricingYear, type PricingSection } from "@/data/pricing";
+import { getPublicPricingSections } from "@/data/public-pricing";
 import { buildMetadata } from "@/lib/metadata";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 
@@ -19,26 +20,21 @@ export const dynamic = "force-dynamic";
 export default function GolfPage() {
   const now = new Date();
   const year = getPricingYear(now);
-  const pricingSections = getPricingSections(now);
+  const pricingSections = getPublicPricingSections(now);
   const practicePricing = pricingSections.find(section => section.title === "Practice");
   const greenFees = pricingSections.find(section => section.id === "green-fees");
   const kalekaPrices = pricingSections.find(section => section.id === "kaleka");
   const grandParcoursPrices = pricingSections.find(section => section.id === "grand-parcours");
-  const coursePrices = (labels: string[], displayLabel?: string): PricingSection | undefined => greenFees ? {
+  const coursePrices = (label: string, displayLabel?: string): PricingSection | undefined => greenFees ? {
     ...greenFees,
-    rows: greenFees.rows.filter(row => labels.includes(row.label)).map(row => displayLabel ? { ...row, label: displayLabel } : row),
+    rows: greenFees.rows.filter(row => row.label === label).map(row => displayLabel ? { ...row, label: displayLabel } : row),
   } : undefined;
-  const kalekaCombinedLabel = "18 trous Kaleka course aller et retour";
   const pricingByCourse: Record<string, PricingSection | undefined> = {
     practice: practicePricing,
-    "parcours-decouverte-9-trous": coursePrices([year === 2027 ? "Découverte 9 trous" : "9 trous Découverte ou Footgolf"], "9 trous Découverte"),
-    footgolf: coursePrices([year === 2027 ? "Footgolf 9 trous" : "9 trous Découverte ou Footgolf"], "9 trous Footgolf"),
-    "pitch-putt-kaleka-18-trous": year === 2027 ? kalekaPrices : greenFees ? {
-      ...greenFees,
-      rows: greenFees.rows.filter(row => ["9 trous Kaleka course aller", kalekaCombinedLabel].includes(row.label))
-        .map(row => ({ ...row, label: row.label === kalekaCombinedLabel ? "18 trous" : "9 trous (aller ou retour)" })),
-    } : undefined,
-    "parcours-competitions-18-trous": year === 2027 ? undefined : grandParcoursPrices,
+    "parcours-decouverte-9-trous": coursePrices(year === 2027 ? "Découverte 9 trous" : "Découverte ou Footgolf · 9 trous", "9 trous Découverte"),
+    footgolf: coursePrices(year === 2027 ? "Footgolf 9 trous" : "Découverte ou Footgolf · 9 trous", "9 trous Footgolf"),
+    "pitch-putt-kaleka-18-trous": year === 2027 ? kalekaPrices : coursePrices("Kaleka · 18 trous"),
+    "parcours-competitions-18-trous": grandParcoursPrices,
   };
   const orderedCourses = [
     courses.find((course) => course.slug === "practice"),
