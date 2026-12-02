@@ -45,6 +45,9 @@ export default async function HomePage() {
   // eslint-disable-next-line react-hooks/purity
   const offersNow = Date.now();
   const showOffers = activeOffers.length > 0 || getBlackFriday2026Timing(offersNow).phase !== "ended";
+  const contestAvailable = process.env.PREVIEW_MODE !== "true"
+    && Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL?.trim())
+    && Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY?.trim());
 
   return (
     <>
@@ -61,7 +64,7 @@ export default async function HomePage() {
           title={"Golf de Marcilly\u00a0: 45\u00a0trous près\u00a0d’Orléans"}
         />
         <ChristmasSnow />
-        <ChristmasContest />
+        <ChristmasContest available={contestAvailable} />
       </div>
 
       <SiteConditions conditions={conditions} editable={canEditConditions} ads={ads} unavailable={conditionsUnavailable} preview={process.env.PREVIEW_MODE === "true"} />
