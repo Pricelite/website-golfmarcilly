@@ -12,7 +12,7 @@ export const publicPageSeo = {
   },
   pricing: {
     title: "Tarifs 2026 : visiteurs et abonnements",
-    description: "Consultez les tarifs visiteurs 2026 du Golf de Marcilly, les formules practice, les initiations, la location de matériel et les abonnements.",
+    description: "Découvrez des exemples de tarifs 2026 pour les green fees et les abonnements du Golf de Marcilly, ainsi que les tarifs du practice, des initiations et de la location.",
     path: "/tarifs",
   },
   beginners: {
