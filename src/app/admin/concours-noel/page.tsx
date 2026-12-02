@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { isSuperAdmin } from "@/lib/admin-access";
@@ -9,19 +10,23 @@ export const metadata: Metadata = { title: "Concours de Noël", robots: { index:
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-export default async function ChristmasContestAdmin({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+const pageSize = 50;
+
+export default async function ChristmasContestAdmin({ searchParams }: { searchParams: Promise<{ error?: string; page?: string }> }) {
   if (!await isSuperAdmin()) redirect("/admin?next=/admin/concours-noel");
+  const params = await searchParams;
+  const page = params.page && /^[1-9]\d{0,3}$/.test(params.page) ? Number(params.page) : 1;
+  const offset = (page - 1) * pageSize;
   const db = createSupabaseAdminClient();
-  const [{ data: entries, error: entriesError }, { data: prizes, error: prizesError }, { count, error: countError }] = await Promise.all([
+  const [{ data: entries, error: entriesError }, { data: prizes, error: prizesError }, { data: registrations, count, error: registrationsError }] = await Promise.all([
     db.from("christmas_contest_2026_entries").select("id,played_at,first_name,last_name,phone,email,prize_slot,confirmation_sent_at").not("prize_slot", "is", null).order("played_at", { ascending: false }).limit(29),
     db.from("christmas_contest_2026_prizes").select("slot,label,awarded_to").order("slot"),
-    db.from("christmas_contest_2026_entries").select("id", { count: "exact", head: true }),
+    db.from("christmas_contest_2026_entries").select("id,played_at,first_name,last_name,phone,email,prize_slot", { count: "exact" }).order("played_at", { ascending: false }).range(offset, offset + pageSize - 1),
   ]);
-  if (entriesError || prizesError || countError || !entries || !prizes || count === null) return <section><h1 className="font-serif text-4xl">Concours de Noël</h1><p role="alert" className="mt-4">Les participations sont indisponibles. Vérifiez la migration de la base.</p></section>;
+  if (entriesError || prizesError || registrationsError || !entries || !prizes || !registrations || count === null) return <section><h1 className="font-serif text-4xl">Concours de Noël</h1><p role="alert" className="mt-4">Les participations sont indisponibles. Vérifiez la migration de la base.</p></section>;
   const labels = new Map(prizes.map(prize => [prize.slot, prize.label]));
   const winners = entries.filter(entry => entry.prize_slot !== null);
   const pending = winners.filter(entry => !entry.confirmation_sent_at);
-  const params = await searchParams;
 
   return <section className="w-full">
     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">Back-office</p>
@@ -43,5 +48,25 @@ export default async function ChristmasContestAdmin({ searchParams }: { searchPa
       </table>
       {!winners.length ? <p className="p-4 text-sm">Aucun lot attribué pour le moment.</p> : null}
     </div>
+    <h2 className="mt-10 font-serif text-3xl">Toutes les inscriptions</h2>
+    <p className="mt-2 text-sm text-emerald-950/75">Participants gagnants et perdants, classés du plus récent au plus ancien. Cette liste est accessible uniquement à l’administrateur.</p>
+    <div className="mt-5 overflow-x-auto rounded-2xl border border-emerald-950/10 bg-white">
+      <table className="w-full min-w-[780px] text-left text-sm">
+        <thead className="bg-emerald-50"><tr><th className="p-3">Date</th><th className="p-3">Prénom et nom</th><th className="p-3">Téléphone</th><th className="p-3">Adresse e-mail</th><th className="p-3">Résultat</th></tr></thead>
+        <tbody>{registrations.map(entry => <tr key={entry.id} className="border-t border-emerald-950/10 align-top">
+          <td className="p-3">{new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Paris" }).format(new Date(entry.played_at))}</td>
+          <td className="p-3">{entry.first_name} {entry.last_name}</td>
+          <td className="p-3"><a className="underline" href={`tel:${entry.phone}`}>{entry.phone}</a></td>
+          <td className="p-3"><a className="underline" href={`mailto:${entry.email}`}>{entry.email}</a></td>
+          <td className="p-3">{entry.prize_slot === null ? "Perdu" : `Gagné : ${labels.get(entry.prize_slot) ?? "lot inconnu"}`}</td>
+        </tr>)}</tbody>
+      </table>
+      {!registrations.length ? <p className="p-4 text-sm">Aucune inscription sur cette page.</p> : null}
+    </div>
+    <nav aria-label="Pages des inscriptions" className="mt-5 flex items-center gap-4 text-sm">
+      {page > 1 ? <Link className="font-semibold underline underline-offset-4" href={`/admin/concours-noel?page=${page - 1}`}>← Page précédente</Link> : null}
+      <span>Page {page} sur {Math.max(1, Math.ceil(count / pageSize))}</span>
+      {offset + pageSize < count ? <Link className="font-semibold underline underline-offset-4" href={`/admin/concours-noel?page=${page + 1}`}>Page suivante →</Link> : null}
+    </nav>
   </section>;
 }
