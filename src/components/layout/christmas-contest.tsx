@@ -15,7 +15,7 @@ const presents = [
   { left: "93%", delay: "-5s", duration: "11s" },
 ] as const;
 
-export function ChristmasContest() {
+export function ChristmasContest({ available }: { available: boolean }) {
   const active = useChristmasSeason();
   const dialog = useRef<HTMLDialogElement>(null);
   const attemptId = useRef<string | null>(null);
@@ -96,7 +96,7 @@ export function ChristmasContest() {
           </> : <p>Le concours est terminé. Merci d’avoir participé !</p>}
         </div> : <>
           <p className={styles.intro}>Renseignez vos coordonnées pour découvrir immédiatement si vous avez gagné. Une participation par adresse e-mail et par jour, du 1er au 31 décembre 2026.</p>
-          <form onSubmit={submit} className={styles.form}>
+          {available ? <form onSubmit={submit} className={styles.form}>
             <div className={styles.twoColumns}>
               <label>Prénom <input name="firstName" autoComplete="given-name" maxLength={120} required /></label>
               <label>Nom <input name="lastName" autoComplete="family-name" maxLength={120} required /></label>
@@ -116,7 +116,7 @@ export function ChristmasContest() {
             <label className={styles.check}><input name="rulesAccepted" type="checkbox" required /><span>J’ai lu les règles du concours et l’information sur l’utilisation de mes données.</span></label>
             {error ? <p role="alert" className={styles.error}>{error}</p> : null}
             <button type="submit" disabled={busy} className={styles.submit}>{busy ? "Ouverture du cadeau…" : "Ouvrir mon cadeau"}</button>
-          </form>
+          </form> : <p role="status" className={styles.previewNotice}>Le jeu est visible en aperçu, mais les participations ne sont pas ouvertes ici. Aucune coordonnée n’est demandée ni enregistrée.</p>}
           <details className={styles.rules}>
             <summary>Règles et lots du concours</summary>
             <p>Jeu gratuit du 1er au 31 décembre 2026, selon l’heure de Paris. Un résultat immédiat après chaque participation valide. Un seul essai par adresse e-mail et par jour. Les gains sont attribués selon des créneaux répartis sur le mois, dans la limite des lots disponibles.</p>
