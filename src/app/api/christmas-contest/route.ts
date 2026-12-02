@@ -11,7 +11,7 @@ const noStore = { "Cache-Control": "no-store" };
 
 export async function POST(request: Request) {
   if (process.env.PREVIEW_MODE === "true") return NextResponse.json({ error: "Concours indisponible en préversion." }, { status: 503, headers: noStore });
-  if (!hasTrustedOrigin(request.headers, { fallbackHost: new URL(request.url).host }))
+  if (!hasTrustedOrigin(request.headers, { fallbackHost: new URL(request.url).host, allowVercelPreview: true }))
     return NextResponse.json({ error: "Origine non autorisée." }, { status: 403, headers: noStore });
   if (!christmasContestIsOpen(Date.now()))
     return NextResponse.json({ outcome: "closed" }, { status: 410, headers: noStore });
