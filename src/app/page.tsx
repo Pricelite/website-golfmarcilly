@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { ChristmasSnow } from "@/components/layout/christmas-decorations";
+import { ChristmasContest } from "@/components/layout/christmas-contest";
 import { Hero } from "@/components/sections/hero";
 import { PromoOffersModal } from "@/components/promo-offers-modal";
 import { SponsorMarquee } from "@/components/sections/sponsor-marquee";
@@ -60,6 +61,7 @@ export default async function HomePage() {
           title={"Golf de Marcilly\u00a0: 45\u00a0trous près\u00a0d’Orléans"}
         />
         <ChristmasSnow />
+        <ChristmasContest />
       </div>
 
       <SiteConditions conditions={conditions} editable={canEditConditions} ads={ads} unavailable={conditionsUnavailable} preview={process.env.PREVIEW_MODE === "true"} />

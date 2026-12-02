@@ -21,6 +21,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin/site-conditions", label: "État du golf", detail: "Parcours et services" },
     { href: "/admin/publicites", label: "Publicités", detail: "Visuels et diffusion sur l’accueil" },
     { href: "/admin/statistiques", label: "Statistiques", detail: "Fréquentation du site" },
+    { href: "/admin/concours-noel", label: "Concours de Noël", detail: "Gagnants et lots" },
     { href: "/admin/archives", label: "Archives des initiations", detail: "Consulter les anciens dossiers" },
   ] });
   const staff = golfSession ? null : await currentStaffActor();
