@@ -1,32 +1,29 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getPublicPricingSections } from "./public-pricing";
+import { getPublicCoursePricing, getPublicPricingSections } from "./public-pricing";
 
-for (const [year, instant, grandParcours, membership] of [
-  [2026, "2026-12-30T22:59:59.999Z", "59 €", "744 €*"],
-  [2027, "2026-12-30T23:00:00.000Z", "49 €", "749 €*"],
+for (const [year, instant, subscription, kaleka, grandParcours] of [
+  [2026, "2026-12-30T22:59:59.999Z", "384 €", "18 €", "39 €"],
+  [2027, "2026-12-30T23:00:00.000Z", "215 €", "15 €", "18 €"],
 ] as const) {
-  test(`the ${year} public price list shows representative green fees and memberships`, () => {
-    const sections = getPublicPricingSections(new Date(instant));
+  test(`the ${year} public prices show the lowest eligible starting price`, () => {
+    const now = new Date(instant);
+    const sections = getPublicPricingSections(now);
     const byId = (id: string) => sections.find((section) => section.id === id)!;
-    assert.deepEqual(byId("grand-parcours").rows.map((row) => row.values), [[grandParcours]]);
-    assert.deepEqual(byId("abonnements").rows.map((row) => row.values), [[membership]]);
-    assert.equal(byId("abonnements-semaine").rows.length, 1);
-    assert.equal(byId("abonnements-temps-plein").rows.length, 1);
+    assert.deepEqual(byId("green-fees").rows, [{ label: "À partir de", values: ["10 €"] }]);
+    assert.deepEqual(byId("abonnements").rows, [{ label: "À partir de", values: [subscription] }]);
+    assert.equal(sections.filter((section) => section.id === "green-fees").length, 1);
+    assert.equal(sections.filter((section) => section.id === "abonnements").length, 1);
+    assert.equal(byId("grand-parcours"), undefined);
+    assert.equal(byId("abonnements-semaine"), undefined);
     assert.equal(byId("decouverte").rows.length, 2);
     assert.ok(byId("practice").rows.length > 1);
     assert.ok(byId("location").rows.length > 1);
-    for (const section of sections) {
-      assert.ok(section.rows.every((row) => row.values.length === section.columns.length), section.id);
-    }
+
+    const courses = getPublicCoursePricing(now);
+    assert.deepEqual(courses["parcours-decouverte-9-trous"]?.rows[0].values, ["10 €"]);
+    assert.deepEqual(courses.footgolf?.rows[0].values, ["10 €"]);
+    assert.deepEqual(courses["pitch-putt-kaleka-18-trous"]?.rows[0].values, [kaleka]);
+    assert.deepEqual(courses["parcours-competitions-18-trous"]?.rows[0].values, [grandParcours]);
   });
 }
-
-test("the 2027 public price list does not expose the remaining subscription grid", () => {
-  const sections = getPublicPricingSections(new Date("2027-01-01T00:00:00Z"));
-  const byId = (id: string) => sections.find((section) => section.id === id)!;
-  assert.deepEqual(byId("deuxieme-club").rows[0].values, ["750 €"]);
-  assert.deepEqual(byId("abonnements-complementaires").rows[0].values, ["750 €"]);
-  assert.deepEqual(byId("carnets-green-fees").rows[0].values, ["210 €"]);
-  assert.deepEqual(byId("green-fees").rows.map((row) => row.values), [["10 €"], ["10 €"]]);
-});
