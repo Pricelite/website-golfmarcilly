@@ -60,24 +60,6 @@ export function ChristmasSnow() {
   return (
     <div aria-hidden="true" className={styles.snow}>
       {flakes.map(({ id, style }) => <span key={id} style={style} />)}
-      <div className={styles.snowbank} />
-      <div className={styles.tree} />
-      <div className={styles.gifts}>
-        <div className={styles.gift} />
-        <div className={styles.gift} />
-        <div className={styles.gift} />
-      </div>
-      <div className={styles.walkingSanta}>
-        <div className={`${styles.santaPose} ${styles.santaWalkGift}`} />
-        <div className={`${styles.santaPose} ${styles.santaStandGift}`} />
-        <div className={`${styles.santaPose} ${styles.santaWalkEmpty}`} />
-        <div className={`${styles.santaPose} ${styles.santaStandEmpty}`} />
-      </div>
-      <div className={styles.sleigh}>
-        <div className={styles.sleighBody} />
-        <div className={styles.reindeerLegs} />
-        <div className={styles.leadReindeerLegs} />
-      </div>
     </div>
   );
 }
