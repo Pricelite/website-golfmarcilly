@@ -84,8 +84,8 @@
   width: var(--sleigh-width);
   aspect-ratio: 560 / 214;
   pointer-events: none;
-  filter: drop-shadow(0 3px 4px #18292080);
-  animation: sleigh-crossing 18s linear infinite;
+  filter: drop-shadow(0 3px 4px #18292080) drop-shadow(0 0 7px #fff3de90);
+  animation: sleigh-crossing 36s linear infinite;
 }
 
 .sleighBody,
@@ -118,8 +118,10 @@
 }
 
 @keyframes sleigh-crossing {
-  from { transform: translateX(calc(-1 * var(--sleigh-width))); }
-  to { transform: translateX(100cqw); }
+  0% { transform: translateX(0) scaleX(1); }
+  49.99% { transform: translateX(calc(100cqw - var(--sleigh-width))) scaleX(1); }
+  50% { transform: translateX(calc(100cqw - var(--sleigh-width))) scaleX(-1); }
+  100% { transform: translateX(0) scaleX(-1); }
 }
 
 @media (max-width: 640px) {
