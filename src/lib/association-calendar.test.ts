@@ -97,14 +97,15 @@ test("2027 owner agenda keeps named competitions, open dates and their publicati
       counts[status] = (counts[status] ?? 0) + 1;
       return counts;
     }, {}),
-    { unconfirmed: 63, provisional: 7, confirmed: 4 },
+    { unconfirmed: 62, provisional: 8, confirmed: 4 },
   );
   assert.deepEqual(associationEvents2027.filter(event => event.title === "Goltechnic").map(event => [event.start, event.status]), [["2027-03-21", "provisional"], ["2027-03-28", "provisional"]]);
   assert.equal(associationEvents2027.filter(event => event.title === "Coupe de Classement").length, 33);
   assert.ok(associationEvents2027.filter(event => event.title === "Coupe de Classement").every(event => event.status === "unconfirmed"));
-  assert.deepEqual(associationEvents2027.filter(event => event.id === "agenda-2027-source-12").map(event => [event.title, event.status]), [["Créneau à définir", "unconfirmed"]]);
+  assert.deepEqual(associationEvents2027.filter(event => event.id === "agenda-2027-source-12").map(event => [event.title, event.status]), [["Coupe CITYA OPTION", "provisional"]]);
+  assert.deepEqual(associationEvents2027.filter(event => event.id === "agenda-2027-source-31").map(event => event.category), ["open_slot"]);
   assert.ok(associationEvents2027.every(event => event.start.startsWith("2027-")));
-  assert.equal(associationEvents2027.filter(event => event.title === "Créneau à définir").length, 27);
+  assert.equal(associationEvents2027.filter(event => event.title === "Créneau à définir").length, 26);
   assert.equal(new Set(associationEvents2027.map(event => event.id)).size, 74);
   assert.deepEqual(associationEvents2027.filter(event => event.gameFormat).map(event => [event.start, event.gameFormat]), [["2027-10-03", "scramble_2"], ["2027-11-07", "scramble_4"], ["2027-11-21", "scramble_2"]]);
   assert.equal(associationEvents.filter(event => event.start.startsWith("2027-")).length, 107);
