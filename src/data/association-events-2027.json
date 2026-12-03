@@ -70,10 +70,10 @@
   {
     "id": "agenda-2027-source-12",
     "start": "2027-04-11",
-    "title": "Créneau à définir",
+    "title": "Coupe CITYA OPTION",
     "category": "open_slot",
     "zone": "all",
-    "status": "unconfirmed",
+    "status": "provisional",
     "note": "mail le 05/10/2026\nRéférence 2026 (non reconduite automatiquement) : Coupe Citya"
   },
   {
@@ -234,7 +234,7 @@
     "id": "agenda-2027-source-31",
     "start": "2027-06-06",
     "title": "Coupe TLM",
-    "category": "competition",
+    "category": "open_slot",
     "zone": "all",
     "status": "provisional",
     "note": "option"
