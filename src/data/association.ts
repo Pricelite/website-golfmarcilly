@@ -17,8 +17,20 @@ export const associationLicences2027 = [
 ] as const;
 
 export const associationMembership = {
-  price: "40 €",
   description: "Adhérer à l’AS, c’est prendre part à la vie de Marcilly : soutenir les compétitions et les animations, partager des moments avec les autres joueurs et porter les couleurs du club.",
+  offers: [
+    { title: "Personne seule", price: "50 €", detail: "Adhésion AS 2027" },
+    { title: "Couple", price: "90 €", detail: "Adhésion AS 2027 pour deux personnes" },
+  ],
+  support: {
+    title: "Je soutiens mon club",
+    price: "100 €",
+    detail: "par personne",
+    taxRate: "66 %",
+    taxReduction: "66 €",
+    afterTaxCost: "34 €",
+    description: "Cette formule permet de soutenir davantage les actions de l’association sportive.",
+  },
   benefits: [
     "Participez aux rencontres et aux compétitions réservées aux adhérents, selon leurs conditions d’inscription.",
     "Profitez des tarifs réservés aux membres de l’AS lorsqu’ils sont proposés.",
@@ -68,7 +80,7 @@ export const associationGroups = [
 export const associationFaqs = [
   {
     question: "Comment rejoindre l’association ?",
-    answer: "La cotisation à l’AS est de 40 €. Contactez l’accueil du golf pour connaître les modalités d’adhésion.",
+    answer: "Pour 2027, l’adhésion à l’AS est de 50 € pour une personne seule ou de 90 € pour un couple. Vous pouvez aussi choisir la formule de soutien « Je soutiens mon club » à 100 € par personne. Contactez l’accueil du golf pour connaître les modalités d’adhésion et de don.",
   },
   {
     question: "Je souhaite jouer ma première compétition : par où commencer ?",
