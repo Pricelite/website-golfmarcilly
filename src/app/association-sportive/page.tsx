@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = buildMetadata({
   title: "Association sportive",
-  description: "Découvrez la vie associative au Golf de Marcilly : compétitions, départs, résultats, bénévolat et renseignements pour rejoindre l’AS.",
+  description: "Découvrez la vie associative au Golf de Marcilly : adhésion AS 2027, compétitions, résultats, bénévolat et vie du club.",
   path: "/association-sportive",
 });
 
@@ -58,6 +58,7 @@ export default async function AssociationPage() {
           {[
             ["#role", "Le rôle de l’AS"],
             ["#licence-2027", "Licence 2027"],
+            ["#adhesion-2027", "Adhésion AS 2027"],
             ["#competitions", "Compétitions et résultats"],
             ["#groupes", "Équipes et seniors"],
             ["/association-sportive/equipes", "Nos équipes 2026"],
@@ -102,24 +103,43 @@ export default async function AssociationPage() {
             </article>
           ))}
         </div>
-        <div className="mt-8 grid overflow-hidden rounded-[28px] border border-emerald-950/15 bg-emerald-950 text-stone-50 shadow-lg shadow-emerald-950/10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          <div className="flex flex-col p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#dbe9b4]">Faire vivre Marcilly ensemble</p>
-            <h3 className="mt-3 font-serif text-3xl">Rejoindre l’association sportive</h3>
-            <p className="mt-4 text-sm leading-7 text-stone-100/85">{associationMembership.description}</p>
-            <div className="mt-auto flex flex-wrap items-end gap-x-3 gap-y-1 pt-6">
-              <span className="font-serif text-4xl font-semibold tabular-nums">{nonbreakingEuro(associationMembership.price)}</span>
-              <span className="pb-1 text-sm text-stone-100/85">Cotisation AS</span>
+        <div id="adhesion-2027" className="mt-8 scroll-mt-28 overflow-hidden rounded-[28px] border border-emerald-950/15 shadow-lg shadow-emerald-950/10">
+          <div className="grid lg:grid-cols-2">
+            <div className="bg-emerald-950 p-6 text-stone-50 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#dbe9b4]">Adhésion AS · Saison 2027</p>
+              <h3 className="mt-3 font-serif text-3xl">Rejoindre l’association sportive</h3>
+              <p className="mt-4 text-sm leading-7 text-stone-100/85">{associationMembership.description}</p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {associationMembership.offers.map((offer) => (
+                  <div key={offer.title} className="rounded-2xl border border-white/20 bg-white/10 p-4">
+                    <p className="text-sm font-semibold">{offer.title}</p>
+                    <p className="mt-2 font-serif text-3xl font-semibold tabular-nums">{nonbreakingEuro(offer.price)}</p>
+                    <p className="mt-1 text-xs text-stone-100/75">{offer.detail}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 text-xs leading-5 text-stone-100/75">Ces cotisations AS sont distinctes du prix de la licence ffgolf indiqué ci-dessus. Pour adhérer, contactez l’accueil.</p>
+            </div>
+            <div className="bg-[#e8f4ed] p-6 text-emerald-950 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">La formule qui soutient le plus l’AS</p>
+              <h4 className="mt-3 font-serif text-3xl">{associationMembership.support.title}</h4>
+              <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-serif text-4xl font-semibold tabular-nums">{nonbreakingEuro(associationMembership.support.price)}</span>
+                <span className="text-sm">de don {associationMembership.support.detail}</span>
+              </p>
+              <p className="mt-3 text-sm leading-6">{associationMembership.support.description}</p>
+              <p className="mt-6 text-sm font-semibold leading-6">Si les 100 € versés sont intégralement éligibles, la réduction d’impôt de {associationMembership.support.taxRate} représente {nonbreakingEuro(associationMembership.support.taxReduction)}.</p>
+              <p className="mt-3 rounded-xl bg-white px-4 py-3 text-lg font-semibold tabular-nums">{nonbreakingEuro(associationMembership.support.price)} versés − {nonbreakingEuro(associationMembership.support.taxReduction)} de réduction = {nonbreakingEuro(associationMembership.support.afterTaxCost)} après réduction.</p>
+              <p className="mt-4 text-xs leading-5 text-emerald-950/75">Ce calcul est indicatif : le bénéfice fiscal dépend de l’éligibilité du versement, de la délivrance d’un reçu fiscal pour les 100 € et de votre situation fiscale. Renseignez-vous auprès de l’AS. <a href="https://www.impots.gouv.fr/particulier/questions/jai-fait-des-dons-une-association-que-puis-je-deduire" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">Conditions des dons sur impots.gouv.fr ↗</a></p>
             </div>
           </div>
-          <div className="bg-[#e8f4ed] p-6 text-emerald-950 sm:p-8">
+          <div className="border-t border-emerald-950/15 bg-[#f7f4e9] p-6 text-emerald-950 sm:p-8">
             <h4 className="font-serif text-2xl">Ce que vous apporte l’AS</h4>
-            <ul className="mt-5 space-y-4 text-sm leading-6">
+            <ul className="mt-5 grid gap-4 text-sm leading-6 md:grid-cols-3">
               {associationMembership.benefits.map((benefit) => (
                 <li key={benefit} className="flex gap-3"><span aria-hidden="true" className="font-bold text-emerald-700">✓</span><span>{benefit}</span></li>
               ))}
             </ul>
-            <p className="mt-6 border-t border-emerald-950/15 pt-4 text-xs leading-5 text-emerald-950/70">La cotisation AS est distincte du prix de la licence ffgolf indiqué ci-dessus. Pour adhérer, contactez l’accueil.</p>
           </div>
         </div>
       </section>
