@@ -24,6 +24,7 @@ export const associationMembership = {
   ],
   support: {
     title: "Je soutiens mon club",
+    donationUrl: "https://www.soutienstonclub.fr/project/le-golf-de-haut-niveau-pour-tous/donate",
     price: "100 €",
     detail: "par personne",
     taxRate: "66 %",
