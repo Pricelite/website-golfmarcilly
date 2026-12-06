@@ -44,7 +44,7 @@ export default function PrivacyPage() {
           </p>
           <p>{legalContent.processingDetails}</p>
           <p>Le formulaire « Contacter l’administrateur » transmet le type de retour, le message, la page consultée sans ses paramètres et la date d’envoi à l’administrateur du site. L’e-mail est facultatif et sert uniquement à répondre. Ces informations permettent de traiter les remarques et de corriger les problèmes du site.</p>
-          <p>Le concours de Noël 2026 recueille le nom, le prénom, le téléphone et l’adresse e-mail pour limiter les participations à une par adresse et par jour, attribuer les lots et contacter les gagnants. Le choix du type de participant sert à adapter la participation des mineurs. Ces données ne sont pas utilisées pour la prospection commerciale.</p>
+          <p>Le concours de Noël 2026 recueille le nom, le prénom, le téléphone et l’adresse e-mail pour limiter les participations à une par adresse et par jour, attribuer les lots et contacter les gagnants. Un code unique et la date de retrait servent à vérifier qu’un lot n’est remis qu’une fois. Le choix du type de participant sert à adapter la participation des mineurs. Ces données ne sont pas utilisées pour la prospection commerciale.</p>
           <p>
             Les champs signalés comme obligatoires sont nécessaires pour traiter
             la demande. À défaut, le site ne pourra pas l’envoyer à l’équipe.

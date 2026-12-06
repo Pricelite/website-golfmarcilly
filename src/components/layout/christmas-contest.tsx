@@ -94,7 +94,7 @@ export function ChristmasContest({ available }: { available: boolean }) {
             <p className={styles.resultTitle}>Gagné ! 🎉</p>
             <p>Vous remportez <strong>{result.prize}</strong>.</p>
             <p>Votre lot est à retirer à l’accueil du golf. Il est valable jusqu’au 31 décembre 2027.</p>
-            <p>{result.confirmationPending ? "Votre gain est enregistré. L’équipe vous contactera pour confirmer votre lot." : "Un courriel de confirmation vous est envoyé. Présentez-le à l’accueil."}</p>
+            <p>{result.confirmationPending ? "Votre gain est enregistré. L’équipe vous contactera pour confirmer votre lot." : "Votre bon cadeau avec un code unique vous est envoyé par courriel. Présentez-le à l’accueil."}</p>
           </> : result.outcome === "lost" ? <>
             <p className={styles.resultTitle}>Perdu cette fois</p>
             <p>Vous pourrez retenter votre chance demain avec la même adresse e-mail.</p>
@@ -129,7 +129,7 @@ export function ChristmasContest({ available }: { available: boolean }) {
             <summary>Règles et lots du concours</summary>
             <p>Jeu gratuit du 1er au 31 décembre 2026, selon l’heure de Paris. Un résultat immédiat après chaque participation valide. Un seul essai par adresse e-mail et par jour. Les gains sont attribués selon des créneaux répartis sur le mois, dans la limite des lots disponibles.</p>
             <ul>{christmasContestPrizes.map(prize => <li key={prize.label}>{prize.count} × {prize.label.toLowerCase()}</li>)}</ul>
-            <p>Les gagnants reçoivent une confirmation par e-mail. Les lots sont à retirer à l’accueil du golf et sont valables jusqu’au 31 décembre 2027. Pour un enfant de moins de 15 ans, le représentant légal remplit le formulaire.</p>
+            <p>Les gagnants reçoivent un bon nominatif avec un code unique par e-mail. Chaque bon est utilisable une seule fois à l’accueil du golf et reste valable jusqu’au 31 décembre 2027. Pour un enfant de moins de 15 ans, le représentant légal remplit le formulaire.</p>
             <p>Vos coordonnées servent uniquement à gérer le concours et à remettre les lots. Elles ne sont pas utilisées pour la prospection commerciale. Pour exercer vos droits, consultez la <Link href="/politique-de-confidentialite">politique de confidentialité</Link>.</p>
           </details>
         </>}
