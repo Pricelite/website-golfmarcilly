@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calendarDefaultDate, monthDays, eventsOnDay, eventsInMonth, isPastEvent, upcomingCompetitions } from "./association-calendar";
+import { agenda2027InitialMonth, calendarDefaultDate, monthDays, eventsOnDay, eventsInMonth, isPastEvent, upcomingCompetitions } from "./association-calendar";
 import { associationCalendar2027, associationClubEvents, associationEvents, associationEvents2027, previewAssociationCalendar2027 } from "../data/association-events";
 
 test("events become past only after their inclusive final day", () => {
@@ -14,7 +14,7 @@ test("events become past only after their inclusive final day", () => {
   assert.equal(isPastEvent(multiple, "2027-01-03"), true);
 });
 
-test("calendar opens on the current month even if the next competition is months away", () => {
+test("the current date remains available for calendar navigation", () => {
   const events = [
     { id: "holiday", title: "Jour férié", start: "2027-01-01", category: "holiday" as const },
     { id: "free", title: "Créneau à définir", start: "2027-02-01", category: "open_slot" as const },
@@ -27,6 +27,12 @@ test("calendar opens on the current month even if the next competition is months
   assert.equal(calendarDefaultDate("2027-04-12"), "2027-04-12");
   assert.equal(calendarDefaultDate("2027-01-01"), "2027-01-01");
   assert.equal(calendarDefaultDate("2027-04-12"), "2027-04-12");
+});
+
+test("the supplied 2027 planning opens on its first competition month", () => {
+  assert.equal(agenda2027InitialMonth("2026-12-07", associationEvents), "2027-03");
+  assert.equal(agenda2027InitialMonth("2027-02-20", associationEvents), "2027-03");
+  assert.equal(agenda2027InitialMonth("2027-04-02", associationEvents), "2027-04");
 });
 
 test("calendar starts on Monday and handles leap years and year boundaries", () => {

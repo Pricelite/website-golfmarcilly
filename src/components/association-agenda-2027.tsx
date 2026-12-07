@@ -76,6 +76,11 @@ export function AssociationAgenda2027({ events, year, month, today, years, onMon
   }
 
   return <div className={styles.agenda}>
+    <header className={styles.intro}>
+      <h3>Mon agenda de compétitions <span>{year}</span></h3>
+      <p>Sélectionnez une compétition pour consulter ses informations.</p>
+    </header>
+    <div className={styles.content}>
     <div className={styles.toolbar}>
       <button type="button" className={styles.control} aria-label="Mois précédent" onClick={() => onMonthStep(-1)}>‹</button>
       <button type="button" className={styles.control} aria-label="Mois suivant" onClick={() => onMonthStep(1)}>›</button>
@@ -133,5 +138,6 @@ export function AssociationAgenda2027({ events, year, month, today, years, onMon
         <button type="button" className={`${styles.control} mt-5`} onClick={() => dialogRef.current?.close()}>Fermer</button>
       </> : null}
     </dialog>
+    </div>
   </div>;
 }
