@@ -9,6 +9,7 @@ import { PromoOffersModal } from "@/components/promo-offers-modal";
 import { SponsorMarquee } from "@/components/sections/sponsor-marquee";
 import { SiteConditions } from "@/components/sections/site-conditions";
 import { CTAButton } from "@/components/ui/cta-button";
+import { associationLinks } from "@/data/association";
 import { JsonLd } from "@/components/ui/json-ld";
 import { SectionTitle } from "@/components/ui/section-title";
 import { teachingPros } from "@/data/teaching";
@@ -66,6 +67,15 @@ export default async function HomePage() {
         <ChristmasSnow />
         <ChristmasContest available={contestAvailable} />
       </div>
+
+      <nav aria-label="Accès au planning des compétitions" className="border-b border-emerald-950/10 bg-white/60">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-4 sm:px-6 lg:px-8">
+          <span className="mr-2 text-sm font-semibold text-emerald-950">Vous jouez en compétition ?</span>
+          <CTAButton href="/association-sportive#competitions" variant="ghost">Calendrier des compétitions</CTAButton>
+          <CTAButton href={associationLinks.starts} variant="ghost">Consulter les départs</CTAButton>
+          <CTAButton href={associationLinks.results} variant="ghost">Voir les résultats</CTAButton>
+        </div>
+      </nav>
 
       <SiteConditions conditions={conditions} editable={canEditConditions} ads={ads} unavailable={conditionsUnavailable} preview={process.env.PREVIEW_MODE === "true"} />
 
