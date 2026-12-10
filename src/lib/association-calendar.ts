@@ -9,6 +9,15 @@ export function calendarDefaultDate(today: string) {
   return today;
 }
 
+export function agenda2027InitialMonth(today: string, events: AssociationEvent[]) {
+  const firstCompetition = events
+    .filter(event => event.start.startsWith("2027-") && event.category === "competition")
+    .map(event => event.start.slice(0, 7))
+    .sort()[0];
+  const currentMonth = today.slice(0, 7);
+  return firstCompetition && currentMonth < firstCompetition ? firstCompetition : currentMonth;
+}
+
 export function isPastEvent(event: AssociationEvent, today: string) {
   return (event.end ?? event.start) < today;
 }

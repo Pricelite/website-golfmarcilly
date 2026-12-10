@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import type { AssociationEvent } from "@/data/association-events";
+import { agenda2027InitialMonth } from "@/lib/association-calendar";
 import { AssociationAgenda2027 } from "./association-agenda-2027";
 
 function currentParisDate() {
@@ -16,7 +17,10 @@ function subscribeToDate(callback: () => void) {
 
 export function AssociationCalendar({ initialDate, events }: { initialDate: string; events: AssociationEvent[] }) {
   const today = useSyncExternalStore(subscribeToDate, currentParisDate, () => initialDate);
-  const [view, setView] = useState<{ year: number; month: number } | null>(null);
+  const [view, setView] = useState<{ year: number; month: number } | null>(() => {
+    const initialMonth = agenda2027InitialMonth(initialDate, events);
+    return initialMonth === initialDate.slice(0, 7) ? null : { year: Number(initialMonth.slice(0, 4)), month: Number(initialMonth.slice(5, 7)) - 1 };
+  });
   const year = view?.year ?? Number(today.slice(0, 4));
   const month = view?.month ?? Number(today.slice(5, 7)) - 1;
   const years = Array.from(new Set([year, ...events.flatMap(event => [Number(event.start.slice(0, 4)), Number((event.end ?? event.start).slice(0, 4))])])).sort((a, b) => a - b);

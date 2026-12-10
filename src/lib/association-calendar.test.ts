@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calendarDefaultDate, monthDays, eventsOnDay, eventsInMonth, isPastEvent, upcomingCompetitions } from "./association-calendar";
+import { agenda2027InitialMonth, calendarDefaultDate, monthDays, eventsOnDay, eventsInMonth, isPastEvent, upcomingCompetitions } from "./association-calendar";
 import { associationCalendar2027, associationClubEvents, associationEvents, associationEvents2027, previewAssociationCalendar2027 } from "../data/association-events";
 
 test("events become past only after their inclusive final day", () => {
@@ -14,7 +14,7 @@ test("events become past only after their inclusive final day", () => {
   assert.equal(isPastEvent(multiple, "2027-01-03"), true);
 });
 
-test("calendar opens on the current month even if the next competition is months away", () => {
+test("the current date remains available for calendar navigation", () => {
   const events = [
     { id: "holiday", title: "Jour férié", start: "2027-01-01", category: "holiday" as const },
     { id: "free", title: "Créneau à définir", start: "2027-02-01", category: "open_slot" as const },
@@ -27,6 +27,12 @@ test("calendar opens on the current month even if the next competition is months
   assert.equal(calendarDefaultDate("2027-04-12"), "2027-04-12");
   assert.equal(calendarDefaultDate("2027-01-01"), "2027-01-01");
   assert.equal(calendarDefaultDate("2027-04-12"), "2027-04-12");
+});
+
+test("the supplied 2027 planning opens on its first competition month", () => {
+  assert.equal(agenda2027InitialMonth("2026-12-07", associationEvents), "2027-03");
+  assert.equal(agenda2027InitialMonth("2027-02-20", associationEvents), "2027-03");
+  assert.equal(agenda2027InitialMonth("2027-04-02", associationEvents), "2027-04");
 });
 
 test("calendar starts on Monday and handles leap years and year boundaries", () => {
@@ -55,17 +61,17 @@ test("competitions appear before calendar markers on a shared day", () => {
   assert.deepEqual(eventsOnDay(events, "2027-05-05").map(event => event.id), ["competition", "holiday"]);
 });
 
-test("original 2027 programme keeps valid unique dates and its 33 context markers", () => {
+test("updated 2027 programme keeps valid unique dates and its 32 context markers", () => {
   assert.equal(new Set(associationEvents.map(event => event.id)).size, associationEvents.length);
   for (const event of associationCalendar2027) {
     assert.equal(new Date(`${event.start}T12:00:00Z`).toISOString().slice(0, 10), event.start);
     assert.ok(event.start.startsWith("2027-"));
     if (event.end) assert.ok(event.end >= event.start);
   }
-  assert.equal(associationCalendar2027.length, 107);
-  assert.equal(associationEvents.filter(event => ["holiday", "vacation", "celebration"].includes(event.category ?? "")).length, 33);
+  assert.equal(associationCalendar2027.length, 96);
+  assert.equal(associationEvents.filter(event => ["holiday", "vacation", "celebration"].includes(event.category ?? "")).length, 32);
   assert.equal(eventsOnDay(associationEvents, "2027-03-28").map(event => event.title).includes("Pâques"), true);
-  assert.equal(eventsOnDay(associationEvents, "2027-03-28").map(event => event.title).includes("Goltechnic"), true);
+  assert.equal(eventsOnDay(associationEvents, "2027-03-28").map(event => event.title).includes("Coupe des restaurateurs"), true);
 });
 
 test("owner additions contain nine Thursdays, fourteen first Fridays and the two confirmed November competitions", () => {
@@ -89,26 +95,26 @@ test("owner additions contain nine Thursdays, fourteen first Fridays and the two
   assert.equal(new Set(associationEvents.map(event => event.id)).size, associationEvents.length);
 });
 
-test("2027 owner agenda keeps named competitions, open dates and their publication statuses", () => {
-  assert.equal(associationEvents2027.length, 74);
+test("2027 owner agenda includes the revised competitions and statuses", () => {
+  assert.equal(associationEvents2027.length, 64);
   assert.deepEqual(
     associationEvents2027.reduce<Record<string, number>>((counts, event) => {
       const status = event.status ?? "missing";
       counts[status] = (counts[status] ?? 0) + 1;
       return counts;
     }, {}),
-    { unconfirmed: 62, provisional: 8, confirmed: 4 },
+    { unconfirmed: 27, provisional: 13, confirmed: 24 },
   );
-  assert.deepEqual(associationEvents2027.filter(event => event.title === "Goltechnic").map(event => [event.start, event.status]), [["2027-03-21", "provisional"], ["2027-03-28", "provisional"]]);
-  assert.equal(associationEvents2027.filter(event => event.title === "Coupe de Classement").length, 33);
+  assert.deepEqual(associationEvents2027.filter(event => event.title === "Goltechnic").map(event => [event.start, event.status]), [["2027-03-21", "confirmed"]]);
+  assert.equal(associationEvents2027.filter(event => event.title === "Coupe de Classement").length, 25);
   assert.ok(associationEvents2027.filter(event => event.title === "Coupe de Classement").every(event => event.status === "unconfirmed"));
-  assert.deepEqual(associationEvents2027.filter(event => event.id === "agenda-2027-source-12").map(event => [event.title, event.status]), [["Coupe CITYA OPTION", "provisional"]]);
-  assert.deepEqual(associationEvents2027.filter(event => event.id === "agenda-2027-source-31").map(event => event.category), ["open_slot"]);
+  assert.deepEqual(associationEvents2027.filter(event => event.id === "agenda-2027-source-12").map(event => [event.title, event.status]), [["Coupe CITYA", "provisional"]]);
+  assert.deepEqual(associationEvents2027.filter(event => event.id === "agenda-2027-source-31").map(event => [event.category, event.status]), [["competition", "confirmed"]]);
   assert.ok(associationEvents2027.every(event => event.start.startsWith("2027-")));
-  assert.equal(associationEvents2027.filter(event => event.title === "Créneau à définir").length, 26);
-  assert.equal(new Set(associationEvents2027.map(event => event.id)).size, 74);
+  assert.equal(associationEvents2027.filter(event => event.title === "Créneau à définir").length, 0);
+  assert.equal(new Set(associationEvents2027.map(event => event.id)).size, 64);
   assert.deepEqual(associationEvents2027.filter(event => event.gameFormat).map(event => [event.start, event.gameFormat]), [["2027-10-03", "scramble_2"], ["2027-11-07", "scramble_4"], ["2027-11-21", "scramble_2"]]);
-  assert.equal(associationEvents.filter(event => event.start.startsWith("2027-")).length, 107);
+  assert.equal(associationEvents.filter(event => event.start.startsWith("2027-")).length, 96);
   assert.equal(associationEvents.filter(event => event.start.startsWith("2026-")).length, 13);
   assert.equal(eventsOnDay(associationEvents, "2027-10-03")[0].title, "Coupe Octobre Rose");
 });
@@ -121,7 +127,7 @@ test("local 2027 preview replaces every 2027 date without changing 2026", () => 
   ];
   const preview = previewAssociationCalendar2027(shared);
   assert.deepEqual(preview.filter(event => event.start.startsWith("2026-")), shared.slice(0, 1));
-  assert.equal(preview.find(event => event.id === "agenda-2027-source-6")?.status, "provisional");
+  assert.equal(preview.find(event => event.id === "agenda-2027-source-6")?.status, "confirmed");
   assert.equal(preview.filter(event => event.id === "custom-2027").length, 0);
-  assert.equal(preview.length, 108);
+  assert.equal(preview.length, 97);
 });

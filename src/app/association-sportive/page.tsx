@@ -146,6 +146,10 @@ export default async function AssociationPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle eyebrow="Vos rendez-vous sportifs" title="Le calendrier de l’association sportive" description="Retrouvez les compétitions, les créneaux à définir, les jours fériés, les fêtes et les vacances scolaires. Les dates et modalités des compétitions peuvent évoluer." />
           {calendar.preview2027 ? <p role="status" className="mt-6 rounded-xl border border-[#dde3eb] bg-white p-4 text-sm text-[#203047]">Le programme 2027 fourni est affiché en aperçu local. Sa publication sur le site public reste à finaliser.</p> : null}
+          <p className="mt-8 text-sm text-[#203047]">Le planning s’ouvre sur mars 2027 tant que ce mois n’est pas passé, puis sur le mois en cours. Parcourez les mois avec les flèches ou choisissez un mois et une année. Le bouton « Ce mois-ci » vous ramène à la date actuelle. Pour les vacances scolaires, sélectionnez la zone A, B ou C.</p>
+        </div>
+        {calendar.unavailable ? <p role="status" className="mx-auto mt-8 max-w-7xl rounded-2xl bg-white p-6 text-emerald-950">Le calendrier est momentanément indisponible. Réessayez dans quelques instants ou contactez l’accueil au {siteConfig.phoneDisplay}.</p> : <AssociationCalendar events={calendar.events} initialDate={new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())} />}
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {[
               { title: "Vérifier son départ", text: "Retrouvez les départs publiés pour les compétitions du club sur le service de la Fédération française de golf.", label: "Consulter les départs", href: associationLinks.starts },
@@ -158,9 +162,7 @@ export default async function AssociationPage() {
               </article>
             ))}
           </div>
-          <p className="mt-8 text-sm text-[#203047]">Le calendrier s’ouvre sur le mois en cours. Parcourez les mois avec les flèches ou choisissez un mois et une année. Pour les vacances scolaires, sélectionnez la zone A, B ou C.</p>
         </div>
-        {calendar.unavailable ? <p role="status" className="mx-auto mt-8 max-w-7xl rounded-2xl bg-white p-6 text-emerald-950">Le calendrier est momentanément indisponible. Réessayez dans quelques instants ou contactez l’accueil au {siteConfig.phoneDisplay}.</p> : <AssociationCalendar events={calendar.events} initialDate={new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())} />}
       </section>
 
       <section id="groupes" className="scroll-mt-28 bg-[#f7f4e9] py-12 sm:py-16">
