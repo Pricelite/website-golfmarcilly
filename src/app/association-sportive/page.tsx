@@ -28,7 +28,8 @@ export default async function AssociationPage() {
   const calendar = await publicAssociationEvents();
   const currentYear = Number(new Intl.DateTimeFormat("en", { timeZone: "Europe/Paris", year: "numeric" }).format(new Date()));
   const currentNews = associationNews.filter((article) => Number(article.year) === currentYear);
-  const championsThroughYear = Math.max(...associationClubChampionsHistory.men.map(({ year }) => year), ...associationClubChampions.map(({ year }) => year));
+  const featuredChampions = associationClubChampions.find(({ year }) => year === 2026);
+  const historicalThroughYear = Math.max(...associationClubChampionsHistory.men.map(({ year }) => year));
   return (
     <>
       <JsonLd data={buildBreadcrumbSchema([
@@ -207,13 +208,33 @@ export default async function AssociationPage() {
       <section id="champions-2026" className="scroll-mt-28 bg-[#f7f4e9] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle eyebrow="Palmarès du club" title="Les champions du club" description="Retrouvez les championnes et champions du Golf de Marcilly." />
-          <div className="mt-8">
-            <h3 className="font-serif text-2xl text-emerald-950 sm:text-3xl">Le palmarès du club</h3>
-            <p className="mt-2 text-sm leading-6 text-emerald-950/70">Les championnes et champions du club, jusqu’en {championsThroughYear}.</p>
+          {featuredChampions ? (
+            <article className="mt-8 overflow-hidden rounded-[24px] border border-emerald-950/15 bg-white shadow-sm shadow-emerald-950/5 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+              <figure className="relative aspect-[4/3] overflow-hidden bg-[#e8f4ed] lg:aspect-auto lg:min-h-80">
+                <Image src={featuredChampions.photo} alt={`${featuredChampions.men} et ${featuredChampions.women}, champions du club ${featuredChampions.year}, sur le parcours de Marcilly`} fill sizes="(max-width: 1023px) 100vw, 45vw" className="object-cover object-center" />
+              </figure>
+              <div className="flex flex-col justify-center p-6 sm:p-8">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">Champions du club · {featuredChampions.year}</h3>
+                <dl className="mt-5 grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-sm text-emerald-950/65">Championne</dt>
+                    <dd className="mt-1 font-serif text-2xl text-emerald-950">{featuredChampions.women}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm text-emerald-950/65">Champion</dt>
+                    <dd className="mt-1 font-serif text-2xl text-emerald-950">{featuredChampions.men}</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          ) : null}
+          <div className="mt-12">
+            <h3 className="font-serif text-2xl text-emerald-950 sm:text-3xl">Le palmarès historique</h3>
+            <p className="mt-2 text-sm leading-6 text-emerald-950/70">Les championnes et champions des saisons précédentes, jusqu’en {historicalThroughYear}.</p>
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
               {([
-                { title: "Championnes", entries: [...associationClubChampionsHistory.women, ...associationClubChampions.map(({ year, women }) => ({ year, name: women }))] },
-                { title: "Champions", entries: [...associationClubChampionsHistory.men, ...associationClubChampions.map(({ year, men }) => ({ year, name: men }))] },
+                { title: "Championnes", entries: associationClubChampionsHistory.women },
+                { title: "Champions", entries: associationClubChampionsHistory.men },
               ] as const).map(({ title, entries }) => (
                 <section key={title} className="overflow-hidden rounded-[24px] border border-emerald-950/15 bg-white shadow-sm shadow-emerald-950/5">
                   <h4 className="border-b border-emerald-950/10 bg-[#e8f4ed] px-5 py-5 font-serif text-2xl text-emerald-950 sm:px-6">{title}</h4>
