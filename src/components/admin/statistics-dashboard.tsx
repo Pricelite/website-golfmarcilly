@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 
 import { addDays, parisDay, reportRange } from "@/lib/analytics/core";
 import type { Report } from "@/lib/analytics/store";
+import type { RestaurantRequestReport } from "@/lib/restaurant/statistics";
 
-type DashboardReport = Report & { range: { start: string; end: string; previousStart: string; previousEnd: string } };
+type DashboardReport = Report & { restaurant: RestaurantRequestReport; range: { start: string; end: string; previousStart: string; previousEnd: string } };
 type Preset = "today" | "seven" | "thirty" | "month" | "custom";
 const metrics = [
   { key: "visitors", title: "Visiteurs uniques", description: "Navigateurs distincts ayant accepté la mesure." },
@@ -76,8 +77,15 @@ export function StatisticsDashboard() {
     {busy ? <p role="status" className="rounded-2xl bg-emerald-50 p-5">Chargement des statistiques…</p> : null}
     {error ? <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800">{error}</p> : null}
     {!busy && !error && data ? <>
-      {data.current.views === 0 && data.current.logins === 0 ? <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950">Aucune donnée pour cette période. Les visites apparaîtront après le consentement des visiteurs et l’application de la migration.</p> : null}
+      {data.current.views === 0 && data.current.logins === 0 && data.restaurant.current.requests === 0 ? <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950">Aucune donnée pour cette période. Les visites apparaîtront après le consentement des visiteurs ; les demandes de table apparaîtront après leur envoi par le site.</p> : null}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">{metrics.map(metric => <article key={metric.key} className="rounded-2xl border border-emerald-950/15 bg-[#e8f4ed] p-5 shadow-sm"><h2 className="text-sm font-semibold text-emerald-950">{metric.title}</h2><p className="mt-3 font-serif text-4xl text-emerald-950">{data.current[metric.key].toLocaleString("fr-FR")}</p><p className="mt-2 text-xs font-semibold text-emerald-800">{comparison(data.current[metric.key], data.previous[metric.key])}</p><p className="mt-3 text-xs leading-5 text-emerald-950/70">{metric.description}</p></article>)}</div>
+      <section aria-labelledby="restaurant-stats-title" className="space-y-4">
+        <div><h2 id="restaurant-stats-title" className="font-serif text-2xl">Demandes de table en ligne</h2><p className="mt-2 text-sm text-emerald-950/70">Demandes reçues via le formulaire du site pendant la période choisie, y compris celles conservées dans la file de secours.</p></div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {([ ["requests", "Demandes reçues", "Nombre de demandes distinctes envoyées par le site."], ["people", "Personnes annoncées", "Somme des personnes indiquées dans ces demandes."] ] as const).map(([key, title, description]) => <article key={key} className="rounded-2xl border border-emerald-950/15 bg-white p-5 shadow-sm"><h3 className="text-sm font-semibold text-emerald-950">{title}</h3><p className="mt-3 font-serif text-4xl text-emerald-950">{data.restaurant.current[key].toLocaleString("fr-FR")}</p><p className="mt-2 text-xs font-semibold text-emerald-800">{comparison(data.restaurant.current[key], data.restaurant.previous[key])}</p><p className="mt-3 text-xs leading-5 text-emerald-950/70">{description}</p></article>)}
+        </div>
+        <p className="text-xs leading-6 text-emerald-950/65">Comptage disponible depuis {data.restaurant.since ? new Date(`${data.restaurant.since}T12:00:00Z`).toLocaleDateString("fr-FR") : "la première demande enregistrée à venir"}. Ces chiffres ne tiennent pas compte des confirmations, annulations ou absences ; ils ne représentent pas les couverts servis.</p>
+      </section>
       <FrequencyChart series={data.series} />
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="overflow-hidden rounded-3xl border border-emerald-950/15 bg-white shadow-sm"><div className="p-5 sm:p-7"><h2 className="font-serif text-2xl">Pages les plus consultées</h2><p className="mt-2 text-sm text-emerald-950/70">Classement par pages vues.</p></div><div className="overflow-x-auto"><table className="min-w-full text-left text-sm"><thead className="bg-emerald-950 text-white"><tr><th scope="col" className="px-5 py-3">Page</th><th scope="col" className="px-5 py-3 text-right">Vues</th><th scope="col" className="px-5 py-3 text-right">Visiteurs</th></tr></thead><tbody className="divide-y divide-emerald-950/10">{data.pages.map(page => <tr key={page.path}><th scope="row" className="break-all px-5 py-3 font-medium">{page.path}</th><td className="px-5 py-3 text-right">{page.views.toLocaleString("fr-FR")}</td><td className="px-5 py-3 text-right">{page.visitors.toLocaleString("fr-FR")}</td></tr>)}</tbody></table>{data.pages.length === 0 ? <p className="p-5 text-sm">Aucune page consultée dans cette période.</p> : null}</div></section>
