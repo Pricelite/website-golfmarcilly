@@ -6,6 +6,7 @@ import { buildMailApiErrorResponse, mailFailureHeaders, mailFailureStatus } from
 import { sendDurableFormMail } from "@/lib/email/durable-form-mail";
 import { parseReservationPayload, type ReservationRequestBody } from "@/lib/restaurant/validation";
 import { deliverRestaurantRequest, restaurantRequestFingerprint } from "@/lib/restaurant/delivery";
+import { recordRestaurantRequest } from "@/lib/restaurant/statistics";
 import { getFormErrorMessage } from "@/lib/api/form-feedback";
 import { readJsonBody } from "@/lib/api/request-body";
 import {
@@ -177,10 +178,11 @@ export async function POST(request: Request) {
     const reservationMail = buildRestaurantEmail(parsed.data, submittedAt);
     const ackMail = buildClientAckEmail(parsed.data);
 
+    const fingerprint = restaurantRequestFingerprint(parsed.data);
     const result = await deliverRestaurantRequest(
       () => sendDurableFormMail({
         namespace: "restaurant-email-dedupe",
-        fingerprint: restaurantRequestFingerprint(parsed.data),
+        fingerprint,
         entry: { form: "restaurant", reason: "restaurant-mail", nom: parsed.data.name, prenom: "", entreprise: "", telephone: parsed.data.phone || "", email: parsed.data.email, message: reservationMail.text },
         mail: {
           to: env.restaurantReservationTo,
@@ -204,6 +206,12 @@ export async function POST(request: Request) {
     );
     if (!result.queued && !result.acknowledgementSent) {
       console.error("[restaurant-reservation] client acknowledgement failed");
+    }
+    try {
+      await recordRestaurantRequest(fingerprint, parsed.data.partySize);
+    } catch {
+      // The email or fallback entry has already been accepted; a retry would duplicate it.
+      console.error("[restaurant-reservation] statistics recording failed");
     }
     return NextResponse.json({ ok: true, ...result, ...(result.queued ? { message: "Votre demande de table a été enregistrée en secours. L’équipe la traitera après le rétablissement de la messagerie. Aucune table n’est confirmée avant sa réponse." } : {}) }, { status: result.queued ? 202 : 200 });
   } catch (error) {
