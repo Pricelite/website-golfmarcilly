@@ -1,0 +1,4 @@
+interface:
+  display_name: "ROLY"
+  short_description: "Affiches et images du Golf de Marcilly"
+  default_prompt: "Utilise $roly pour créer une affiche ou une image pour le Golf de Marcilly."
