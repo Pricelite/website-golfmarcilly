@@ -11,7 +11,7 @@ export const partners: Partner[] = [
   { name: "Citya", logo: "/partners/citya.png", website: "https://www.citya.com/" },
   { name: "Rotary", logo: "/partners/rotary.png", website: "https://www.rotary.org/fr-fr", showInMarquee: false },
   { name: "Eden Park", logo: "/partners/eden-park-logo.png", website: "https://www.eden-park.com/" },
-  { name: "SAFTI", logo: "/partners/safti.svg", website: "https://www.safti.fr/" },
+  { name: "SAFTI", logo: "/partners/safti.svg", website: "https://www.safti.fr/votre-conseiller-safti/yan-thomas" },
   { name: "ACE TRANS", logo: "/partners/ace-trans-cutout.png", website: "https://acetrans.fr/" },
   { name: "Menuiserie GODEL", logo: "/partners/menuiserie-godel.png", website: "https://menuiseriegodel.fr/" },
   { name: "Rénov’Centre", logo: "/partners/renov-centre.png", removeWhiteBackground: true, website: "https://www.maisondumenuisier.fr/orleans" },
