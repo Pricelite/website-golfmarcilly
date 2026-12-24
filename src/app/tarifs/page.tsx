@@ -1,6 +1,7 @@
 import { publicPageSeo } from "@/data/seo";
 import Link from "next/link";
 import { CTAButton } from "@/components/ui/cta-button";
+import { Pricing2027Showcase } from "@/components/sections/pricing-2027-showcase";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PricingTable } from "@/components/ui/pricing-table";
 import { SectionTitle } from "@/components/ui/section-title";
@@ -31,12 +32,13 @@ export default function PricingPage() {
           { name: "Tarifs", path: "/tarifs" },
         ])}
       />
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      {year === 2027 ? <Pricing2027Showcase sections={pricingSections} /> : null}
+      <section id="tous-les-tarifs" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionTitle
-            as="h1"
-            eyebrow={`Tarifs ${year}`}
-            title="Tarifs du golf : visiteurs et abonnements"
+            as={year === 2027 ? "h2" : "h1"}
+            eyebrow={year === 2027 ? "Grilles complètes" : `Tarifs ${year}`}
+            title={year === 2027 ? "Tous les tarifs 2027 en détail" : "Tarifs du golf : visiteurs et abonnements"}
           />
           <CTAButton href="/contact#reservation" variant="secondary">Besoin d’un conseil ?</CTAButton>
         </div>
