@@ -6,6 +6,7 @@ import { ChristmasSnow } from "@/components/layout/christmas-decorations";
 import { ChristmasContest } from "@/components/layout/christmas-contest";
 import { Hero } from "@/components/sections/hero";
 import { PromoOffersModal } from "@/components/promo-offers-modal";
+import { RestaurantHolidayNotice } from "@/components/restaurant-holiday-notice";
 import { SponsorMarquee } from "@/components/sections/sponsor-marquee";
 import { SiteConditions } from "@/components/sections/site-conditions";
 import { CTAButton } from "@/components/ui/cta-button";
@@ -24,6 +25,7 @@ import { isAdminAuthenticated } from "@/lib/initiation/admin-auth";
 import { nonbreakingEuro } from "@/lib/nonbreaking-euro";
 import { getBlackFriday2026Timing } from "@/lib/offer-campaign";
 import { publicHomeAds } from "@/lib/home-ads-store";
+import { isRestaurantHolidayNoticeVisible } from "@/lib/restaurant/holiday-notice";
 
 export const metadata = buildMetadata(publicPageSeo.home);
 
@@ -56,6 +58,8 @@ export default async function HomePage() {
 
       <div className="relative isolate">
         {showOffers ? <PromoOffersModal initialNow={offersNow} label={activeOffers.length > 0 ? undefined : "Black Friday 2026"} offers={activeOffers} /> : null}
+
+        {isRestaurantHolidayNoticeVisible(offersNow) ? <RestaurantHolidayNotice /> : null}
 
         <Hero
           eyebrow="Bienvenue au Golf de Marcilly"

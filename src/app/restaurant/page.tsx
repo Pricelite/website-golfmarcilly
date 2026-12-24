@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ContactForm } from "@/components/forms/contact-form";
 import { RestaurantDishesCarousel } from "@/components/restaurant-dishes-carousel";
 import { RestaurantLiveClock } from "@/components/restaurant-live-clock";
+import { RestaurantHolidayNotice } from "@/components/restaurant-holiday-notice";
 import { ZenchefReservationLink } from "@/components/zenchef-reservation-link";
 import { DailyMenuSection } from "@/components/sections/daily-menu";
 import { RestaurantMenus } from "@/components/sections/restaurant-menus";
@@ -15,6 +16,7 @@ import { getGolfOpeningSchedule, siteConfig } from "@/data/site";
 import { buildMetadata } from "@/lib/metadata";
 import { restaurantData } from "@/lib/restaurant-data";
 import { nonbreakingEuro } from "@/lib/nonbreaking-euro";
+import { isRestaurantHolidayNoticeVisible } from "@/lib/restaurant/holiday-notice";
 import { buildBreadcrumbSchema, buildRestaurantSchema } from "@/lib/schema";
 
 export const metadata = buildMetadata(publicPageSeo.restaurant);
@@ -32,10 +34,14 @@ const pageLinks = [
 
 export default function RestaurantPage() {
   const barHours = getGolfOpeningSchedule().map(slot => slot.hours);
+  // eslint-disable-next-line react-hooks/purity
+  const noticeNow = Date.now();
   return (
     <>
       <JsonLd data={buildBreadcrumbSchema([{ name: "Accueil", path: "/" }, { name: "Restaurant", path: "/restaurant" }])} />
       <JsonLd data={buildRestaurantSchema()} />
+
+      {isRestaurantHolidayNoticeVisible(noticeNow) ? <RestaurantHolidayNotice onRestaurantPage /> : null}
 
       <section className="relative isolate overflow-hidden bg-emerald-950 text-stone-50">
         <Image src="/restaurant/hero.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
