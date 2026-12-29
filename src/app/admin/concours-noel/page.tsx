@@ -51,7 +51,10 @@ export default async function ChristmasContestAdmin({ searchParams }: { searchPa
       </div>
     </form>
     {pending.length ? <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4"><h2 className="font-serif text-2xl">Bons à envoyer ({pending.length})</h2><p className="mt-1 text-sm">Les gagnants déjà enregistrés avant la mise à jour ont reçu l’ancien courriel sans code. Vérifiez d’abord si leur lot a déjà été remis, puis envoyez leur bon ci-dessous.</p></div> : null}
-    <div className="mt-6 overflow-x-auto rounded-2xl border border-emerald-950/10 bg-white">
+    <div className="mt-6 flex justify-end">
+      <a href="/admin/concours-noel/telecharger" className="inline-flex min-h-11 items-center rounded-full bg-emerald-950 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Télécharger la liste des gagnants (CSV)</a>
+    </div>
+    <div className="mt-3 overflow-x-auto rounded-2xl border border-emerald-950/10 bg-white">
       <table className="w-full min-w-[1000px] text-left text-sm">
         <thead className="bg-emerald-50"><tr><th className="p-3">Date</th><th className="p-3">Gagnant</th><th className="p-3">Lot</th><th className="p-3">Coordonnées</th><th className="p-3">Code</th><th className="p-3">Bon envoyé</th><th className="p-3">Retrait</th></tr></thead>
         <tbody>{winners.map(entry => <tr key={entry.id} className="border-t border-emerald-950/10 align-top">
