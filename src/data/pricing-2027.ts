@@ -3,6 +3,14 @@ import type { PricingSection } from "./pricing";
 import { initiationExperience, initiationInclusions } from "./initiation-experience";
 import { siteConfig } from "./site";
 
+// Offre ajoutée d’après l’affiche récapitulative 2027 fournie par le propriétaire.
+export const passLiberte2027 = {
+  price: "199 €/an",
+  includedGreenFees: 6,
+  greenFeeDiscount: "−20 %",
+  discountCourses: "Grand Parcours et Kaleka off course",
+} as const;
+
 // Transcription des deux affiches « Golf de Marcilly — Tarifs & offres 2027 ».
 // Les prix d'initiation sont maintenus sur instruction du propriétaire ; les affiches ne les mentionnent pas.
 export const pricingSections2027: PricingSection[] = [

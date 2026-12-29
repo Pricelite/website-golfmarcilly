@@ -1,6 +1,7 @@
 import { publicPageSeo } from "@/data/seo";
 import Link from "next/link";
 import { CTAButton } from "@/components/ui/cta-button";
+import { Pricing2027Showcase } from "@/components/sections/pricing-2027-showcase";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PricingTable } from "@/components/ui/pricing-table";
 import { SectionTitle } from "@/components/ui/section-title";
@@ -15,7 +16,7 @@ export function generateMetadata() {
   return buildMetadata(year === 2027 ? {
     ...publicPageSeo.pricing,
     title: "Tarifs 2027 : visiteurs et abonnements",
-    description: "Consultez les tarifs 2027 du Golf de Marcilly : green fees, carnets, practice, locations et abonnements.",
+    description: "Découvrez l’essentiel des tarifs 2027 du Golf de Marcilly : Découverte, Kaleka, green fees du Grand Parcours, abonnements et Pass Liberté.",
   } : publicPageSeo.pricing);
 }
 
@@ -31,6 +32,7 @@ export default function PricingPage() {
           { name: "Tarifs", path: "/tarifs" },
         ])}
       />
+      {year === 2027 ? <Pricing2027Showcase sections={pricingSections} /> : (
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionTitle
@@ -44,10 +46,7 @@ export default function PricingPage() {
         <nav aria-label="Catégories de tarifs" className="mt-8">
           <p className="mb-3 text-sm font-medium text-emerald-950/75">Accès direct aux tarifs</p>
           <div className="flex flex-wrap gap-2">
-            {(year === 2027
-              ? [["decouverte", "Initiation"], ["grand-parcours", "Green fees"], ["green-fees", "Découverte et Footgolf"], ["kaleka", "Kaleka"], ["carnets-green-fees", "Carnets"], ["practice", "Practice"], ["location", "Location"], ["abonnements", "Abonnements"]]
-              : [["decouverte", "Initiation"], ["green-fees", "Découverte et Kaleka"], ["grand-parcours", "Grand Parcours"], ["practice", "Practice"], ["abonnements", "Abonnements"], ["location", "Location"]]
-            ).map(([id, label]) => <a key={id} href={`#${id}`} className="site-button rounded-full px-4 py-3 text-sm font-semibold">{label}</a>)}
+            {[["decouverte", "Initiation"], ["green-fees", "Découverte et Kaleka"], ["grand-parcours", "Grand Parcours"], ["practice", "Practice"], ["abonnements", "Abonnements"], ["location", "Location"]].map(([id, label]) => <a key={id} href={`#${id}`} className="site-button rounded-full px-4 py-3 text-sm font-semibold">{label}</a>)}
           </div>
         </nav>
         <div className="mt-10 grid gap-6 xl:grid-cols-2">
@@ -56,6 +55,7 @@ export default function PricingPage() {
           ))}
         </div>
       </section>
+      )}
     </>
   );
 }
