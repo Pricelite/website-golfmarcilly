@@ -25,6 +25,8 @@ test("the posted 2027 seasonal prices and membership terms are preserved", () =>
   assert.deepEqual(byId("grand-parcours").rows[1].values, ["32 €", "39 €", "49 €", "59 €"]);
   assert.deepEqual(byId("grand-parcours-basse-saison").rows[2].values, ["18 €", "22 €", "25 €", "29 €"]);
   assert.deepEqual(byId("carnets-green-fees").rows[3].values, ["450 €", "290 €"]);
+  assert.deepEqual(byId("green-fees").rows.map(row => row.values), [["10 €", "10 €"], ["10 €", "10 €"]]);
+  assert.deepEqual(byId("kaleka").rows[0].values, ["18 €", "25 €"]);
   assert.deepEqual(byId("abonnements-temps-plein").rows[5].values, ["2 997 €*"]);
   assert.deepEqual(byId("abonnements-temps-plein").footnotes, ["* Remise accordée pour un paiement comptant."]);
 });
