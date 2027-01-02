@@ -7,7 +7,7 @@ import { buildBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: "Tarifs 2027 : l’essentiel",
-  description: "Tarifs 2027 du Golf de Marcilly : abonnements, Pass Liberté, green fees, Découverte, Footgolf et Kaleka.",
+  description: "Tarifs 2027 du Golf de Marcilly : practice, Découverte, Footgolf, Kaleka, green fees et abonnements.",
   path: "/tarifs",
 });
 
@@ -21,6 +21,7 @@ function requiredPricingSection(id: string) {
 
 const shortCoursePrices = requiredPricingSection("green-fees");
 const kalekaPrices = requiredPricingSection("kaleka");
+const practicePrices = requiredPricingSection("practice");
 const shortCourses = [
   { id: "parcours-decouverte", title: "Parcours découverte · 9 trous", prices: shortCoursePrices.rows[0].values, note: "Prêt de 2 clubs inclus." },
   { id: "footgolf", title: "Footgolf · 9 trous", prices: shortCoursePrices.rows[1].values },
@@ -40,8 +41,65 @@ export default function PricingPage() {
           as="h1"
           eyebrow="Golf de Marcilly"
           title="L’Essentiel 2027"
-          description="Abonnements, Pass Liberté, green fees et avantages : les principales formules pour jouer à Marcilly."
+          description="Practice, parcours, abonnements et avantages : les principales formules pour jouer à Marcilly."
         />
+
+        <article id="practice" className={`${cardClass} mt-10`}>
+          <h2 className={headingClass}>Practice</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[22rem] text-left text-sm">
+              <caption className="sr-only">Tarifs du practice 2027</caption>
+              <thead className="bg-emerald-50 text-emerald-950">
+                <tr><th scope="col" className="px-6 py-4 font-semibold sm:px-8">Seaux de balles</th><th scope="col" className="px-6 py-4 font-semibold">Extérieurs</th><th scope="col" className="px-6 py-4 font-semibold">Abonnés</th></tr>
+              </thead>
+              <tbody>
+                {practicePrices.rows.map((row) => (
+                  <tr key={row.label} className="border-t border-emerald-950/10">
+                    <th scope="row" className="px-6 py-4 font-medium sm:px-8">{row.label} de balles</th>
+                    {row.values.map((price, index) => <td key={index} className="px-6 py-4 font-semibold">{price}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="border-t border-emerald-950/10 px-6 py-4 text-sm text-emerald-950/75 sm:px-8">{practicePrices.footnotes?.[0]}</p>
+        </article>
+
+        <section aria-labelledby="parcours-courts-title" className="mt-10">
+          <h2 id="parcours-courts-title" className="font-serif text-3xl text-emerald-950">Parcours découverte, Footgolf et Kaleka</h2>
+          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            {shortCourses.map((course) => (
+              <article id={course.id} key={course.id} className={cardClass}>
+                <h3 className={headingClass}>{course.title}</h3>
+                <div className="grid gap-px bg-emerald-950/10 sm:grid-cols-2">
+                  <div className="bg-white p-6 sm:p-8"><p className="font-semibold">Haute saison</p><p className="mt-2 font-serif text-3xl font-semibold">{course.prices[0]}</p></div>
+                  <div className="bg-white p-6 sm:p-8"><p className="font-semibold">Basse saison</p><p className="mt-2 font-serif text-3xl font-semibold">{course.prices[1]}</p></div>
+                </div>
+                {course.note ? <p className="border-t border-emerald-950/10 px-6 py-4 text-sm text-emerald-950/75 sm:px-8">{course.note}</p> : null}
+              </article>
+            ))}
+
+            <article id="kaleka" className={`${cardClass} lg:col-span-2`}>
+              <h3 className={headingClass}>Kaleka Off Course</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[22rem] text-left text-sm">
+                  <caption className="sr-only">Tarifs Kaleka Off Course 2027</caption>
+                  <thead className="bg-emerald-50 text-emerald-950">
+                    <tr><th scope="col" className="px-6 py-4 font-semibold sm:px-8">Tarif</th><th scope="col" className="px-6 py-4 font-semibold">9 trous</th><th scope="col" className="px-6 py-4 font-semibold">18 trous</th></tr>
+                  </thead>
+                  <tbody>
+                    {kalekaPrices.rows.map((row) => (
+                      <tr key={row.label} className="border-t border-emerald-950/10">
+                        <th scope="row" className="px-6 py-4 font-medium sm:px-8">{row.label}</th>
+                        {row.values.map((price, index) => <td key={index} className="px-6 py-4 font-semibold">{price}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <article id="abonnements" className={cardClass}>
@@ -95,42 +153,6 @@ export default function PricingPage() {
             </div>
           </article>
         </div>
-
-        <section aria-labelledby="parcours-courts-title" className="mt-10">
-          <h2 id="parcours-courts-title" className="font-serif text-3xl text-emerald-950">Parcours découverte, Footgolf et Kaleka</h2>
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            {shortCourses.map((course) => (
-              <article id={course.id} key={course.id} className={cardClass}>
-                <h3 className={headingClass}>{course.title}</h3>
-                <div className="grid gap-px bg-emerald-950/10 sm:grid-cols-2">
-                  <div className="bg-white p-6 sm:p-8"><p className="font-semibold">Haute saison</p><p className="mt-2 font-serif text-3xl font-semibold">{course.prices[0]}</p></div>
-                  <div className="bg-white p-6 sm:p-8"><p className="font-semibold">Basse saison</p><p className="mt-2 font-serif text-3xl font-semibold">{course.prices[1]}</p></div>
-                </div>
-                {course.note ? <p className="border-t border-emerald-950/10 px-6 py-4 text-sm text-emerald-950/75 sm:px-8">{course.note}</p> : null}
-              </article>
-            ))}
-
-            <article id="kaleka" className={`${cardClass} lg:col-span-2`}>
-              <h3 className={headingClass}>Kaleka Off Course</h3>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[22rem] text-left text-sm">
-                  <caption className="sr-only">Tarifs Kaleka Off Course 2027</caption>
-                  <thead className="bg-emerald-50 text-emerald-950">
-                    <tr><th scope="col" className="px-6 py-4 font-semibold sm:px-8">Tarif</th><th scope="col" className="px-6 py-4 font-semibold">9 trous</th><th scope="col" className="px-6 py-4 font-semibold">18 trous</th></tr>
-                  </thead>
-                  <tbody>
-                    {kalekaPrices.rows.map((row) => (
-                      <tr key={row.label} className="border-t border-emerald-950/10">
-                        <th scope="row" className="px-6 py-4 font-medium sm:px-8">{row.label}</th>
-                        {row.values.map((price, index) => <td key={index} className="px-6 py-4 font-semibold">{price}</td>)}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </article>
-          </div>
-        </section>
 
         <ul className="mt-6 grid gap-3 rounded-[28px] border border-emerald-950/10 bg-emerald-50/70 p-6 text-sm font-medium sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
           <li>Jouez 7 jours sur 7, hors jours fériés</li>

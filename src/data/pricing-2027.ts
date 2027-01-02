@@ -134,7 +134,7 @@ export const pricingSections2027: PricingSection[] = [
       { label: "25 seaux", values: ["54 €", "50 €"] },
       { label: "50 seaux", values: ["99 €", "95 €"] },
     ],
-    footnotes: ["Prêt d’un club au practice."],
+    footnotes: ["Prêt d’un club par personne."],
   },
   {
     id: "abonnement-practice",
