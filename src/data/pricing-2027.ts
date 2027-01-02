@@ -101,7 +101,7 @@ export const pricingSections2027: PricingSection[] = [
     columns: ["9 trous", "18 trous"],
     cta: { href: siteConfig.bookingEngineUrl, label: "Réserver un départ" },
     rows: [
-      { label: "Haute saison", values: ["15 €", "25 €"] },
+      { label: "Haute saison", values: ["18 €", "25 €"] },
       { label: "Basse saison", values: ["15 €", "25 €"] },
       { label: "Moins de 20 ans", values: ["15 €", "20 €"] },
     ],
@@ -281,3 +281,4 @@ export const pricingSections2027: PricingSection[] = [
     ],
   },
 ];
+
