@@ -1,17 +1,30 @@
 import { CTAButton } from "@/components/ui/cta-button";
 import { JsonLd } from "@/components/ui/json-ld";
 import { SectionTitle } from "@/components/ui/section-title";
+import { pricingSections2027 } from "@/data/pricing-2027";
 import { buildMetadata } from "@/lib/metadata";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: "Tarifs 2027 : l’essentiel",
-  description: "Abonnements, Pass Liberté, green fees et avantages membres du Golf de Marcilly en 2027.",
+  description: "Tarifs 2027 du Golf de Marcilly : abonnements, Pass Liberté, green fees, Découverte, Footgolf et Kaleka.",
   path: "/tarifs",
 });
 
 const cardClass = "overflow-hidden rounded-[28px] border border-emerald-950/10 bg-white shadow-sm shadow-emerald-950/5";
 const headingClass = "bg-emerald-950 px-6 py-5 font-serif text-2xl text-white sm:px-8";
+function requiredPricingSection(id: string) {
+  const section = pricingSections2027.find((item) => item.id === id);
+  if (!section) throw new Error(`Tarifs introuvables : ${id}`);
+  return section;
+}
+
+const shortCoursePrices = requiredPricingSection("green-fees");
+const kalekaPrices = requiredPricingSection("kaleka");
+const shortCourses = [
+  { id: "parcours-decouverte", title: "Parcours découverte · 9 trous", prices: shortCoursePrices.rows[0].values, note: "Prêt de 2 clubs inclus." },
+  { id: "footgolf", title: "Footgolf · 9 trous", prices: shortCoursePrices.rows[1].values },
+];
 
 export default function PricingPage() {
   return (
@@ -82,6 +95,42 @@ export default function PricingPage() {
             </div>
           </article>
         </div>
+
+        <section aria-labelledby="parcours-courts-title" className="mt-10">
+          <h2 id="parcours-courts-title" className="font-serif text-3xl text-emerald-950">Parcours découverte, Footgolf et Kaleka</h2>
+          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            {shortCourses.map((course) => (
+              <article id={course.id} key={course.id} className={cardClass}>
+                <h3 className={headingClass}>{course.title}</h3>
+                <div className="grid gap-px bg-emerald-950/10 sm:grid-cols-2">
+                  <div className="bg-white p-6 sm:p-8"><p className="font-semibold">Haute saison</p><p className="mt-2 font-serif text-3xl font-semibold">{course.prices[0]}</p></div>
+                  <div className="bg-white p-6 sm:p-8"><p className="font-semibold">Basse saison</p><p className="mt-2 font-serif text-3xl font-semibold">{course.prices[1]}</p></div>
+                </div>
+                {course.note ? <p className="border-t border-emerald-950/10 px-6 py-4 text-sm text-emerald-950/75 sm:px-8">{course.note}</p> : null}
+              </article>
+            ))}
+
+            <article id="kaleka" className={`${cardClass} lg:col-span-2`}>
+              <h3 className={headingClass}>Kaleka Off Course</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[22rem] text-left text-sm">
+                  <caption className="sr-only">Tarifs Kaleka Off Course 2027</caption>
+                  <thead className="bg-emerald-50 text-emerald-950">
+                    <tr><th scope="col" className="px-6 py-4 font-semibold sm:px-8">Tarif</th><th scope="col" className="px-6 py-4 font-semibold">9 trous</th><th scope="col" className="px-6 py-4 font-semibold">18 trous</th></tr>
+                  </thead>
+                  <tbody>
+                    {kalekaPrices.rows.map((row) => (
+                      <tr key={row.label} className="border-t border-emerald-950/10">
+                        <th scope="row" className="px-6 py-4 font-medium sm:px-8">{row.label}</th>
+                        {row.values.map((price, index) => <td key={index} className="px-6 py-4 font-semibold">{price}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
 
         <ul className="mt-6 grid gap-3 rounded-[28px] border border-emerald-950/10 bg-emerald-50/70 p-6 text-sm font-medium sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
           <li>Jouez 7 jours sur 7, hors jours fériés</li>
